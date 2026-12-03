@@ -34,9 +34,9 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .note{margin-top:4px;font-size:13px;color:#344054;background:#f8fafc;padding:6px 9px;border-radius:6px;border-left:3px solid #cbd6dd}
 .hidden{display:none!important}
 
-/* Seletor Visual LCD Palio */
+/* Seletor Visual LCD Palio (Âmbar) */
 .lcd-box{background:#df854f;border:2px solid #9c5227;border-radius:12px;padding:12px;margin-top:10px;color:#2c180c}
-.lcd-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:8px}
+.lcd-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:8px;gap:8px}
 .lcd-bars{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding-bottom:4px}
 .lcd-seg{flex:1;min-width:22px;border:2px solid #2c180c;border-radius:3px;background:rgba(44,24,12,0.1);color:#2c180c;font-size:10px;font-weight:750;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s}
 .lcd-seg:hover{transform:translateY(-2px)}
@@ -45,7 +45,18 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .lcd-seg.res.lit{border-style:solid;background:#591c0b;color:#ffd5b8}
 .lcd-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:5px;opacity:.9}
 
-@media(max-width:560px){.wrap{padding:10px}.row,.grid-3{grid-template-columns:1fr}.lcd-seg{min-width:18px;font-size:9px}}
+/* Seletor Visual Analógico Lead 110 (Fundo Escuro + Reserva Vermelha + Traços Brancos) */
+.lead-box{background:#23272b;border:2px solid #454d55;border-radius:12px;padding:12px;margin-top:10px;color:#f1f5f9}
+.lead-bars{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding-bottom:4px}
+.lead-seg{flex:1;min-width:28px;border:2px solid rgba(255,255,255,0.35);border-radius:4px;background:rgba(255,255,255,0.08);color:#e2e8f0;font-size:11px;font-weight:750;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s,border-color .1s}
+.lead-seg:hover{transform:translateY(-2px)}
+.lead-seg.major{border-width:3px;border-color:rgba(255,255,255,0.65)}
+.lead-seg.lit{background:#ffffff;color:#17212b;border-color:#ffffff}
+.lead-seg.res{border-color:#d9483b;background:rgba(217,72,59,0.22);color:#ffb4ab}
+.lead-seg.res.lit{background:#d9483b;color:#ffffff;border-color:#ff6b5e}
+.lead-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:6px;color:#cbd5e1}
+
+@media(max-width:560px){.wrap{padding:10px}.row,.grid-3{grid-template-columns:1fr}.lcd-seg{min-width:18px;font-size:9px}.lead-seg{min-width:24px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -143,6 +154,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
         <b>Nível antes de abastecer</b>
         <div class="muted" id="gaugehelp">Palio: os 2 blocos inferiores vazados são a Reserva (0). Acima deles vão os pontos de 1 a 14 (6/7 = 1/2 tanque; 14 = F).</div>
 
+        <!-- Visor Digital Palio (0 a 14) -->
         <div id="palio-lcd" class="lcd-box">
           <div class="lcd-title">
             <span id="palio-lcd-status">Toque no marcador para indicar o nível: Não informado</span>
@@ -156,8 +168,22 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
           </div>
         </div>
 
+        <!-- Mostrador Analógico Lead 110 (Reserva vermelha = 0, Traços 1 a 8) -->
+        <div id="lead-gauge" class="lead-box hidden">
+          <div class="lcd-title">
+            <span id="lead-gauge-status">Toque no marcador para indicar a posição do ponteiro: Não informado</span>
+            <button type="button" id="lead-gauge-clear" style="padding:3px 8px;font-size:11px;background:#343a40;border-color:#94a3b8;color:#f8fafc">Limpar</button>
+          </div>
+          <div class="lead-bars" id="lead-bars"></div>
+          <div class="lead-labels">
+            <span style="color:#ff897d">Reserva Vermelha (0)</span>
+            <span>Meio (4)</span>
+            <span>Cheio F (8)</span>
+          </div>
+        </div>
+
         <label for="points">Pontos acima da reserva (E)</label>
-        <input id="points" type="number" min="0" max="14" step="1" placeholder="Em branco = não observou (0 = reserva, 1 a 14)">
+        <input id="points" type="number" min="0" max="14" step="1" placeholder="Em branco = não observou">
         <div class="muted" style="margin-top:4px" id="points-hint">Em branco = não informado · 0 = na reserva (2 blocos inferiores) · 6/7 = meio tanque (1/2) · 14 = cheio (F).</div>
       </div>
 
@@ -242,52 +268,86 @@ function formatPointsLabel(v, pt) {
     if (n === 14) return '14/14 pts (Tanque cheio F)';
     return `${n}/14 ponto(s) acima da reserva`;
   }
-  return n === 0 ? 'Na reserva (E)' : `${n} ponto(s) acima da reserva`;
+  if (n === 0) return 'Reserva (0 pts — faixa vermelha)';
+  if (n === 4) return '4/8 pts (Meio tanque)';
+  if (n === 8) return '8/8 pts (Tanque cheio F)';
+  return `${n}/8 ponto(s) acima da reserva`;
 }
 
-// Construir barra interativa de 2 blocos de reserva + 14 pontos do Palio
-function initPalioLCD() {
-  const wrap = $('palio-bars');
-  let html = `
+// Construir seletores visuais para o Palio (0..14) e para a Honda Lead (0..8)
+function initGauges() {
+  // Palio LCD
+  const palioWrap = $('palio-bars');
+  let pHtml = `
     <button type="button" class="lcd-seg res" data-pt="0" title="Reserva (0 pontos acima)">R</button>
     <button type="button" class="lcd-seg res" data-pt="0" title="Reserva (0 pontos acima)">R</button>
   `;
   for (let i = 1; i <= 14; i++) {
     const h = 24 + Math.round(i * 1.6);
     const extra = (i === 6 || i === 7) ? ' (1/2 tanque)' : (i === 14 ? ' (Tanque cheio F)' : '');
-    html += `<button type="button" class="lcd-seg" style="height:${h}px" data-pt="${i}" title="${i} ponto(s) acima da reserva${extra}">${i}</button>`;
+    pHtml += `<button type="button" class="lcd-seg" style="height:${h}px" data-pt="${i}" title="${i} ponto(s) acima da reserva${extra}">${i}</button>`;
   }
-  wrap.innerHTML = html;
+  palioWrap.innerHTML = pHtml;
 
-  wrap.addEventListener('click', e => {
+  palioWrap.addEventListener('click', e => {
     const btn = e.target.closest('[data-pt]');
     if (!btn) return;
     $('points').value = btn.dataset.pt;
-    syncPalioLCD();
+    syncGauges();
   });
 
   $('palio-lcd-clear').onclick = () => {
     $('points').value = '';
-    syncPalioLCD();
+    syncGauges();
   };
 
-  $('points').addEventListener('input', syncPalioLCD);
+  // Lead 110 Mostrador Analógico (Reserva vermelha = 0, Traços 1 a 8; 4 = traço longo de 1/2; 8 = barra grossa F)
+  const leadWrap = $('lead-bars');
+  let lHtml = `<button type="button" class="lead-seg res" style="height:28px;min-width:38px" data-pt="0" title="Reserva — faixa vermelha (0 pontos)">RES</button>`;
+  for (let i = 1; i <= 8; i++) {
+    const isMajor = (i === 4 || i === 8);
+    const h = i === 8 ? 50 : (i === 4 ? 44 : 26 + i * 2);
+    const extra = i === 4 ? ' (Traço longo — Meio tanque)' : (i === 8 ? ' (Barra grossa — Cheio F)' : '');
+    lHtml += `<button type="button" class="lead-seg${isMajor ? ' major' : ''}" style="height:${h}px" data-pt="${i}" title="${i} ponto(s) acima da reserva${extra}">${i}</button>`;
+  }
+  leadWrap.innerHTML = lHtml;
+
+  leadWrap.addEventListener('click', e => {
+    const btn = e.target.closest('[data-pt]');
+    if (!btn) return;
+    $('points').value = btn.dataset.pt;
+    syncGauges();
+  });
+
+  $('lead-gauge-clear').onclick = () => {
+    $('points').value = '';
+    syncGauges();
+  };
+
+  $('points').addEventListener('input', syncGauges);
 }
 
-function syncPalioLCD() {
+function syncGauges() {
   const raw = $('points').value.trim();
   const pt = raw === '' ? null : parseInt(raw, 10);
-  const segs = document.querySelectorAll('#palio-bars .lcd-seg');
-  segs.forEach(b => {
+
+  // Sync Palio
+  document.querySelectorAll('#palio-bars .lcd-seg').forEach(b => {
     const bPt = parseInt(b.dataset.pt, 10);
     b.classList.toggle('lit', pt !== null && !isNaN(pt) && bPt <= pt);
   });
-  const st = $('palio-lcd-status');
-  if (pt === null || isNaN(pt)) {
-    st.textContent = 'Toque no marcador para indicar o nível: Não informado';
-  } else {
-    st.textContent = 'Selecionado: ' + formatPointsLabel('car', pt);
-  }
+  $('palio-lcd-status').textContent = (pt === null || isNaN(pt))
+    ? 'Toque no marcador para indicar o nível: Não informado'
+    : 'Selecionado: ' + formatPointsLabel('car', pt);
+
+  // Sync Lead
+  document.querySelectorAll('#lead-bars .lead-seg').forEach(b => {
+    const bPt = parseInt(b.dataset.pt, 10);
+    b.classList.toggle('lit', pt !== null && !isNaN(pt) && bPt <= pt);
+  });
+  $('lead-gauge-status').textContent = (pt === null || isNaN(pt))
+    ? 'Toque no marcador para indicar a posição do ponteiro: Não informado'
+    : 'Selecionado: ' + formatPointsLabel('bike', pt);
 }
 
 function save() {
@@ -461,14 +521,23 @@ $('filter').onchange = history;
 function updateGaugeHelp() {
   const isCar = $('vehicle').value === 'car';
   $('palio-lcd').classList.toggle('hidden', !isCar);
-  $('points').max = isCar ? '14' : '20';
+  $('lead-gauge').classList.toggle('hidden', isCar);
+  $('points').max = isCar ? '14' : '8';
+  $('points').placeholder = isCar
+    ? 'Em branco = não observou (0 = reserva, 1 a 14)'
+    : 'Em branco = não observou (0 = reserva vermelha, 1 a 8)';
+
+  if (!isCar && $('points').value !== '' && Number($('points').value) > 8) {
+    $('points').value = '8';
+  }
+
   $('gaugehelp').textContent = isCar
     ? 'Palio: os 2 blocos inferiores vazados são a Reserva (0). Acima deles vão os pontos de 1 a 14 (6/7 = 1/2 tanque; 14 = F).'
-    : 'Lead: informe a quantidade de marcas acima de E conforme o painel.';
+    : 'Lead 110: a faixa vermelha inferior é a Reserva (0). Acima dela vão os 8 traços brancos de 1 a 8 (4 = meio tanque; 8 = barra grossa F).';
   $('points-hint').textContent = isCar
     ? 'Em branco = não informado · 0 = na reserva (2 blocos inferiores) · 6/7 = meio tanque (1/2) · 14 = cheio (F).'
-    : 'Em branco = não informado; 0 = na reserva (E); 1 = 1º ponto acima, etc.';
-  if (isCar) syncPalioLCD();
+    : 'Em branco = não informado · 0 = na reserva (faixa vermelha) · 4 = meio tanque (traço longo) · 8 = cheio (F).';
+  syncGauges();
 }
 $('vehicle').onchange = updateGaugeHelp;
 
@@ -499,7 +568,7 @@ function reset() {
   $('formtitle').textContent = 'Novo abastecimento';
   editedFields = [];
   updateGaugeHelp();
-  syncPalioLCD();
+  syncGauges();
 }
 
 $('entryform').onsubmit = e => {
@@ -581,7 +650,7 @@ function editEntry(id) {
   $('notes').value = x.n || '';
   editedFields = [];
   updateGaugeHelp();
-  syncPalioLCD();
+  syncGauges();
 }
 
 function download(c, n, t) {
@@ -594,7 +663,7 @@ function download(c, n, t) {
 }
 
 $('export').onclick = () => download(
-  JSON.stringify({app: 'Meu Combustível', version: 3, exportedAt: new Date().toISOString(), records: data}, null, 2),
+  JSON.stringify({app: 'Meu Combustível', version: 4, exportedAt: new Date().toISOString(), records: data}, null, 2),
   'meu-combustivel-backup.json',
   'application/json'
 );
@@ -636,7 +705,7 @@ $('restore').onclick = () => {
   }
 };
 
-initPalioLCD();
+initGauges();
 reset();
 save();
 render();
