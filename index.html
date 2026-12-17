@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Combustível">
-<title>Meu Combustível v3</title>
+<title>Meu Combustível v3.1</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#17212b;background:#f2f5f7}
 *{box-sizing:border-box}
@@ -112,7 +112,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
       <h1>⛽ Meu Combustível</h1>
       <div id="header-vehicles" style="font-size:13px;opacity:.88;margin-top:3px">Fiat Palio Fire Way 2015 · Honda Lead 110 2014</div>
     </div>
-    <div style="font-size:12px;opacity:.85">v3 · Offline</div>
+    <div style="font-size:12px;opacity:.85">v3.1 · Offline</div>
   </header>
 
   <div id="backup-banner" class="backup-alert hidden">
@@ -366,9 +366,13 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
             <label for="vtank">Capacidade total do tanque em litros (opcional)</label>
             <input id="vtank" type="number" inputmode="decimal" min="2" max="200" step="0.1" placeholder="Ex.: 48 ou 6,5">
           </div>
-          <div class="muted" style="padding-top:24px">
-            Usada para estimar litros restantes pelo marcador em abastecimentos parciais e calcular autonomia do tanque cheio.
+          <div>
+            <label for="vres">Reserva em litros (opcional)</label>
+            <input id="vres" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 6,5 (Palio) ou 1,8 (Lead)">
           </div>
+        </div>
+        <div class="muted" style="margin-top:4px">
+          A reserva define o volume no tanque quando o marcador chega a <b>0</b> (ex.: Palio ~5,5 a 7,5 L, média 6,5 L; Lead 110 = 1,8 L).
         </div>
 
         <div class="actions">
@@ -412,8 +416,8 @@ const ROUTE_LABELS = {urbano: '🏙️ Urbano', estrada: '🛣️ Estrada', mist
 const FUEL_COLORS = {Gasolina: '#176b8b', Etanol: '#15803d', Outro: '#6d28d9'};
 
 const defaultVehicles = [
-  {id:'car', name:'Fiat Palio Fire Way 2015', short:'Palio 2015', kind:'car', fuels:'Gasolina e etanol', maxPoints:14, tankCap:48, preset:'palio'},
-  {id:'bike', name:'Honda Lead 110 2014', short:'Lead 110', kind:'bike', fuels:'Gasolina', maxPoints:8, tankCap:6.5, preset:'lead'}
+  {id:'car', name:'Fiat Palio Fire Way 2015', short:'Palio 2015', kind:'car', fuels:'Gasolina e etanol', maxPoints:14, tankCap:48, reserveLit:6.5, reserveMin:5.5, reserveMax:7.5, preset:'palio'},
+  {id:'bike', name:'Honda Lead 110 2014', short:'Lead 110', kind:'bike', fuels:'Gasolina', maxPoints:8, tankCap:6.5, reserveLit:1.8, reserveMin:1.8, reserveMax:1.8, preset:'lead'}
 ];
 
 const initial = [
@@ -500,24 +504,45 @@ function getEffectiveTankCap(vObj) {
   return null;
 }
 
+function getEffectiveReserveLit(vObj) {
+  if (vObj.reserveLit !== null && vObj.reserveLit !== undefined && vObj.reserveLit !== '' && Number(vObj.reserveLit) >= 0) {
+    return Number(vObj.reserveLit);
+  }
+  if (vObj.preset === 'palio') return 6.5;
+  if (vObj.preset === 'lead') return 1.8;
+  const cap = getEffectiveTankCap(vObj);
+  return cap ? +(cap * 0.14).toFixed(2) : null;
+}
+
 function volAtPoint(vObj, pt) {
   const cap = getEffectiveTankCap(vObj);
-  if (!cap) return null;
+  const resVol = getEffectiveReserveLit(vObj);
+  if (!cap || resVol === null) return null;
   const max = Math.max(1, Number(vObj.maxPoints) || 8);
   const clamped = Math.min(max, Math.max(0, Number(pt)));
-  const resVol = cap * 0.145;
-  return resVol + (clamped / max) * (cap - resVol);
+  const effectiveRes = Math.min(resVol, cap * 0.5);
+  return effectiveRes + (clamped / max) * (cap - effectiveRes);
 }
 
 function ensureVehiclesIntegrity() {
   const known = new Set(vehicles.map(v => v.id));
   let changed = false;
   vehicles = vehicles.map(v => {
-    if (v.tankCap === undefined) {
-      const fallbackCap = v.preset === 'palio' ? 48 : v.preset === 'lead' ? 6.5 : null;
-      return {...v, tankCap: fallbackCap};
+    let next = {...v};
+    if (next.tankCap === undefined) {
+      next.tankCap = next.preset === 'palio' ? 48 : next.preset === 'lead' ? 6.5 : null;
     }
-    return v;
+    if (next.reserveLit === undefined) {
+      next.reserveLit = next.preset === 'palio' ? 6.5 : next.preset === 'lead' ? 1.8 : null;
+    }
+    if (next.preset === 'palio') {
+      next.reserveMin = next.reserveMin ?? 5.5;
+      next.reserveMax = next.reserveMax ?? 7.5;
+    } else if (next.preset === 'lead') {
+      next.reserveMin = next.reserveMin ?? 1.8;
+      next.reserveMax = next.reserveMax ?? 1.8;
+    }
+    return next;
   });
   for (const rec of data) {
     if (rec && rec.v && !known.has(rec.v)) {
@@ -568,21 +593,31 @@ function formatPointsLabel(vId, pt) {
   const n = Number(pt);
   const vObj = getVehicle(vId);
   const max = Number(vObj.maxPoints) || 14;
+  const estVol = volAtPoint(vObj, n);
+  const cap = getEffectiveTankCap(vObj);
+  const resLit = getEffectiveReserveLit(vObj);
+
   if (vObj.preset === 'palio') {
-    if (n === 0) return 'Reserva (0 pts — 2 blocos inferiores)';
-    if (n === 6 || n === 7) return `${n}/14 pts (~1/2 tanque)`;
-    if (n === 14) return '14/14 pts (Tanque cheio F)';
-    return `${n}/14 ponto(s) acima da reserva`;
+    const rMin = Number(vObj.reserveMin) || 5.5;
+    const rMax = Number(vObj.reserveMax) || 7.5;
+    if (n === 0) return `Reserva (0 pts · ~${fmt1(rMin)}–${fmt1(rMax)} L)`;
+    const vTxt = estVol !== null ? ` · ~${fmt1(estVol)} L` : '';
+    if (n === 6 || n === 7) return `${n}/14 pts (~1/2 tanque${vTxt})`;
+    if (n === 14) return `14/14 pts (Cheio F${cap ? ' · ' + fmt1(cap) + ' L' : ''})`;
+    return `${n}/14 pt(s) pós-reserva${vTxt}`;
   }
   if (vObj.preset === 'lead') {
-    if (n === 0) return 'Reserva (0 pts — faixa vermelha)';
-    if (n === 4) return '4/8 pts (Meio tanque)';
-    if (n === 8) return '8/8 pts (Tanque cheio F)';
-    return `${n}/8 ponto(s) acima da reserva`;
+    const rVal = resLit !== null ? fmt1(resLit) : '1,8';
+    if (n === 0) return `Reserva (0 pts · faixa vermelha ~${rVal} L)`;
+    const vTxt = estVol !== null ? ` · ~${fmt1(estVol)} L` : '';
+    if (n === 4) return `${n}/8 pts (Meio tanque${vTxt})`;
+    if (n === 8) return `8/8 pts (Cheio F${cap ? ' · ' + fmt1(cap) + ' L' : ''})`;
+    return `${n}/8 pt(s) pós-reserva${vTxt}`;
   }
-  if (n === 0) return 'Reserva (0 pts após a reserva)';
-  if (n === max) return `${n}/${max} pts (Tanque cheio F)`;
-  return `${n}/${max} ponto(s) após a reserva`;
+  const vTxt = estVol !== null ? ` · ~${fmt1(estVol)} L` : '';
+  if (n === 0) return `Reserva (0 pts${resLit !== null ? ' · ~' + fmt1(resLit) + ' L' : ''})`;
+  if (n === max) return `${n}/${max} pts (Tanque cheio F${vTxt})`;
+  return `${n}/${max} ponto(s) após a reserva${vTxt}`;
 }
 
 function saveMeta() {
@@ -733,7 +768,8 @@ function syncVehicleSelectors() {
     `<button type="button" class="v-btn ${selected === 'all' ? 'active' : ''}" onclick="choose('all')">📊 <b>Todos</b><div class="muted">Visão geral (${vehicles.length})</div></button>`,
     ...vehicles.map(v => {
       const cap = getEffectiveTankCap(v);
-      const capTxt = cap ? ` · ${String(cap).replace('.', ',')} L` : '';
+      const resL = getEffectiveReserveLit(v);
+      const capTxt = cap ? ` · ${fmt1(cap)} L` + (resL !== null ? ` (res ${fmt1(resL)} L)` : '') : '';
       return `
       <button type="button" class="v-btn ${selected === v.id ? 'active' : ''}" onclick="choose('${esc(v.id)}')">
         ${vIcon(v)} <b>${esc(vShort(v))}</b>
@@ -779,6 +815,9 @@ function updatePeriodOptions() {
 function rawStepEstimate(vObj, prev, curr) {
   const km = Number(curr.odo) - Number(prev.odo);
   const cap = getEffectiveTankCap(vObj);
+  const minPlausibleKmL = vObj.kind === 'bike' ? 10 : 5.5;
+  const maxPlausibleKmL = vObj.kind === 'bike' ? 85 : 35;
+
   if (cap && hasPt(curr)) {
     let volAfterPrev = null;
     if (prev.full) {
@@ -788,8 +827,9 @@ function rawStepEstimate(vObj, prev, curr) {
     }
     if (volAfterPrev !== null) {
       const estL = volAfterPrev - volAtPoint(vObj, curr.pt);
-      if (estL >= 0.3 && (km / estL) >= 2.5 && (km / estL) <= 85) {
-        return {l: estL, mode: `Calibrado pelo marcador (${String(cap).replace('.', ',')} L)`, byGauge: true};
+      const kmL = estL > 0 ? km / estL : 0;
+      if (estL >= 0.3 && kmL >= minPlausibleKmL && kmL <= maxPlausibleKmL) {
+        return {l: estL, mode: `Marcador (${fmt1(cap)} L)`, byGauge: true};
       }
     }
   }
@@ -1129,7 +1169,8 @@ function renderAutonomy(calc) {
 
     if (cap && (last.full || hasPt(last))) {
       const volAfter = last.full ? cap : Math.min(cap, volAtPoint(vObj, last.pt) + Number(last.l));
-      const usableToRes = Math.max(0, volAfter - cap * 0.145);
+      const resLit = getEffectiveReserveLit(vObj) ?? (cap * 0.14);
+      const usableToRes = Math.max(0, volAfter - resLit);
       if (usableToRes > 0.3) {
         const kmToRes = Math.round(usableToRes * expAvg);
         tankLine = `<div class="muted" style="margin-top:4px">Tanque estimado pós-bomba (~${fmt1(volAfter)} L): <b>~${kmToRes.toLocaleString('pt-BR')} km até a reserva</b> (~${(Number(last.odo) + kmToRes).toLocaleString('pt-BR')} km)</div>`;
@@ -1564,12 +1605,16 @@ function renderVehiclesList() {
     const count = data.filter(x => x.v === v.id).length;
     const isBuiltIn = (v.id === 'car' || v.id === 'bike');
     const cap = getEffectiveTankCap(v);
+    const resL = getEffectiveReserveLit(v);
+    const resRangeTxt = (v.preset === 'palio' && v.reserveMin && v.reserveMax)
+      ? `${fmt1(v.reserveMin)}–${fmt1(v.reserveMax)} L (média ${fmt1(resL)} L)`
+      : (resL !== null ? `${fmt1(resL)} L` : '');
     return `
       <div class="entry">
         <b>${vIcon(v)} ${esc(v.name)}</b>
         <div class="muted">
           Apelido: ${esc(vShort(v))} · Combustíveis: ${esc(v.fuels || 'Não informado')} ·
-          <b>${Number(v.maxPoints) || 8} pts pós-reserva</b>${cap ? ` · Tanque: <b>${String(cap).replace('.', ',')} L</b>` : ''} ·
+          <b>${Number(v.maxPoints) || 8} pts pós-reserva</b>${cap ? ` · Tanque: <b>${fmt1(cap)} L</b>` : ''}${resRangeTxt ? ` · Reserva: <b>${esc(resRangeTxt)}</b>` : ''} ·
           ${count} abastecimento(s)
         </div>
         <div class="actions">
@@ -1592,6 +1637,7 @@ function resetVehicleForm() {
   $('vid').value = '';
   $('vpoints').value = '8';
   $('vtank').value = '';
+  $('vres').value = '';
   $('vformtitle').textContent = 'Cadastrar veículo';
 }
 
@@ -1606,13 +1652,15 @@ $('vehicleform').onsubmit = e => {
   const maxPoints = Math.max(1, Math.min(30, parseInt($('vpoints').value, 10) || 8));
   const tankRaw = parseFloat($('vtank').value);
   const tankCap = (Number.isFinite(tankRaw) && tankRaw >= 2) ? +tankRaw.toFixed(1) : null;
+  const resRaw = parseFloat($('vres').value);
+  const reserveLit = (Number.isFinite(resRaw) && resRaw >= 0) ? +resRaw.toFixed(2) : null;
   if (!name) return;
 
   const shortWords = name.split(/\s+/).slice(0, 2).join(' ');
 
   if (idEdit) {
     vehicles = vehicles.map(v => v.id === idEdit
-      ? {...v, name, short: v.preset ? v.short : shortWords, kind, fuels, maxPoints, tankCap}
+      ? {...v, name, short: v.preset ? v.short : shortWords, kind, fuels, maxPoints, tankCap, reserveLit}
       : v
     );
   } else {
@@ -1626,6 +1674,7 @@ $('vehicleform').onsubmit = e => {
       fuels,
       maxPoints,
       tankCap,
+      reserveLit,
       preset: null
     });
     selected = uniqueId;
@@ -1649,7 +1698,9 @@ function editVehicle(id) {
   $('vfuels').value = v.fuels || '';
   $('vpoints').value = Number(v.maxPoints) || 8;
   const cap = getEffectiveTankCap(v);
+  const resL = getEffectiveReserveLit(v);
   $('vtank').value = cap ? cap : '';
+  $('vres').value = (resL !== null && resL !== undefined) ? resL : '';
   $('vname').focus();
 }
 
@@ -1776,12 +1827,16 @@ function updateGaugeHelp() {
   }
 
   if (vObj.preset === 'palio') {
+    const rMin = fmt1(vObj.reserveMin || 5.5);
+    const rMax = fmt1(vObj.reserveMax || 7.5);
+    const rAvg = fmt1(getEffectiveReserveLit(vObj) ?? 6.5);
     $('points').placeholder = 'Em branco = não observou (0 = reserva, 1 a 14)';
-    $('gaugehelp').textContent = 'Palio: os 2 blocos inferiores vazados são a Reserva (0). Acima deles vão os pontos de 1 a 14 (6/7 = 1/2 tanque; 14 = F).';
+    $('gaugehelp').textContent = `Palio (48 L · reserva ~${rMin}–${rMax} L, média ${rAvg} L): os 2 blocos inferiores vazados são a Reserva (0). Acima vão os pontos de 1 a 14 (6/7 = 1/2 tanque; 14 = F).`;
     $('points-hint').textContent = 'Em branco = não informado · 0 = chegou na reserva · 6/7 = chegou com meio tanque · 14 = já estava cheio.';
   } else if (vObj.preset === 'lead') {
+    const rVal = fmt1(getEffectiveReserveLit(vObj) ?? 1.8);
     $('points').placeholder = 'Em branco = não observou (0 = reserva vermelha, 1 a 8)';
-    $('gaugehelp').textContent = 'Lead 110: a faixa vermelha inferior é a Reserva (0). Acima dela vão os 8 traços brancos de 1 a 8 (4 = meio tanque; 8 = barra grossa F).';
+    $('gaugehelp').textContent = `Lead 110 (6,5 L · reserva ${rVal} L): a faixa vermelha inferior é a Reserva (0). Acima dela vão os 8 traços brancos de 1 a 8 (4 = meio tanque; 8 = barra grossa F).`;
     $('points-hint').textContent = 'Em branco = não informado · 0 = chegou na reserva (faixa vermelha) · 4 = meio tanque · 8 = já estava cheio.';
   } else {
     buildCustomGaugeBars(max);
