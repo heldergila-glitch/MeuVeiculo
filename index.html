@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Combustível">
-<title>Meu Combustível v3.1</title>
+<title>Meu Combustível v3.3</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#17212b;background:#f2f5f7}
 *{box-sizing:border-box}
@@ -112,7 +112,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
       <h1>⛽ Meu Combustível</h1>
       <div id="header-vehicles" style="font-size:13px;opacity:.88;margin-top:3px">Fiat Palio Fire Way 2015 · Honda Lead 110 2014</div>
     </div>
-    <div style="font-size:12px;opacity:.85">v3.1 · Offline</div>
+    <div style="font-size:12px;opacity:.85">v3.3 · Offline</div>
   </header>
 
   <div id="backup-banner" class="backup-alert hidden">
@@ -367,12 +367,25 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
             <input id="vtank" type="number" inputmode="decimal" min="2" max="200" step="0.1" placeholder="Ex.: 48 ou 6,5">
           </div>
           <div>
-            <label for="vres">Reserva em litros (opcional)</label>
+            <label for="vres">Reserva do tanque em litros (média ou valor único)</label>
             <input id="vres" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 6,5 (Palio) ou 1,8 (Lead)">
           </div>
         </div>
-        <div class="muted" style="margin-top:4px">
-          A reserva define o volume no tanque quando o marcador chega a <b>0</b> (ex.: Palio ~5,5 a 7,5 L, média 6,5 L; Lead 110 = 1,8 L).
+        <div class="row">
+          <div>
+            <label for="vresmin">Faixa da reserva — mínimo (L, opcional)</label>
+            <input id="vresmin" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 5,5">
+          </div>
+          <div>
+            <label for="vresmax">Faixa da reserva — máximo (L, opcional)</label>
+            <input id="vresmax" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 7,5">
+          </div>
+        </div>
+        <div class="note" style="margin-top:8px" id="vform-preview">
+          <b>Prévia da escala:</b> Reserva (0 pts) = <b>não informada</b> · Pontos pós-reserva: <b>8</b>
+        </div>
+        <div class="muted" style="margin-top:4px" id="vform-res-help">
+          Informe quantos litros ficam na reserva quando o marcador chega a <b>0</b> (ex.: <b>1,8 L</b> na Lead 110 ou faixa de <b>5,5</b> a <b>7,5 L</b> no Palio — se só preencher mínimo e máximo, a média é calculada automaticamente).
         </div>
 
         <div class="actions">
@@ -1606,7 +1619,7 @@ function renderVehiclesList() {
     const isBuiltIn = (v.id === 'car' || v.id === 'bike');
     const cap = getEffectiveTankCap(v);
     const resL = getEffectiveReserveLit(v);
-    const resRangeTxt = (v.preset === 'palio' && v.reserveMin && v.reserveMax)
+    const resRangeTxt = (v.reserveMin && v.reserveMax)
       ? `${fmt1(v.reserveMin)}–${fmt1(v.reserveMax)} L (média ${fmt1(resL)} L)`
       : (resL !== null ? `${fmt1(resL)} L` : '');
     return `
@@ -1625,6 +1638,48 @@ function renderVehiclesList() {
   }).join('');
 }
 
+function updateVehicleFormPreview() {
+  const box = $('vform-preview');
+  if (!box) return;
+  const pts = Math.max(1, Math.min(30, parseInt($('vpoints').value, 10) || 8));
+  const cap = parseFloat($('vtank').value);
+  const rMin = parseFloat($('vresmin').value);
+  const rMax = parseFloat($('vresmax').value);
+  const rSingle = parseFloat($('vres').value);
+
+  const hasMin = Number.isFinite(rMin) && rMin >= 0;
+  const hasMax = Number.isFinite(rMax) && rMax >= 0;
+  const hasSingle = Number.isFinite(rSingle) && rSingle >= 0;
+
+  let resText = 'não informada';
+  let avgRes = null;
+  if (hasMin && hasMax) {
+    avgRes = (rMin + rMax) / 2;
+    resText = `${fmt1(rMin)}–${fmt1(rMax)} L (média ${fmt1(avgRes)} L)`;
+  } else if (hasSingle) {
+    avgRes = rSingle;
+    resText = `${fmt1(rSingle)} L`;
+  } else if (hasMin) {
+    avgRes = rMin;
+    resText = `a partir de ${fmt1(rMin)} L`;
+  } else if (hasMax) {
+    avgRes = rMax;
+    resText = `até ${fmt1(rMax)} L`;
+  }
+
+  let stepText = '';
+  if (Number.isFinite(cap) && cap > 0 && avgRes !== null) {
+    const usable = Math.max(0, cap - Math.min(avgRes, cap * 0.5));
+    stepText = ` · ~${fmt1(usable / pts)} L/ponto`;
+  }
+
+  box.innerHTML = `<b>Prévia da escala:</b> Reserva (0 pts) = <b>${esc(resText)}</b> · Pontos pós-reserva: <b>${pts}</b>${cap > 0 ? ` · Tanque: <b>${fmt1(cap)} L</b>` : ''}${esc(stepText)}`;
+}
+
+['vpoints', 'vtank', 'vres', 'vresmin', 'vresmax'].forEach(id => {
+  $(id).addEventListener('input', updateVehicleFormPreview);
+});
+
 $('vehicles-list').addEventListener('click', e => {
   const editBtn = e.target.closest('[data-vedit]');
   const delBtn = e.target.closest('[data-vdel]');
@@ -1638,7 +1693,10 @@ function resetVehicleForm() {
   $('vpoints').value = '8';
   $('vtank').value = '';
   $('vres').value = '';
+  $('vresmin').value = '';
+  $('vresmax').value = '';
   $('vformtitle').textContent = 'Cadastrar veículo';
+  updateVehicleFormPreview();
 }
 
 $('vclear').onclick = resetVehicleForm;
@@ -1652,15 +1710,26 @@ $('vehicleform').onsubmit = e => {
   const maxPoints = Math.max(1, Math.min(30, parseInt($('vpoints').value, 10) || 8));
   const tankRaw = parseFloat($('vtank').value);
   const tankCap = (Number.isFinite(tankRaw) && tankRaw >= 2) ? +tankRaw.toFixed(1) : null;
+  const resMinRaw = parseFloat($('vresmin').value);
+  const resMaxRaw = parseFloat($('vresmax').value);
+  const reserveMin = (Number.isFinite(resMinRaw) && resMinRaw >= 0) ? +resMinRaw.toFixed(2) : null;
+  const reserveMax = (Number.isFinite(resMaxRaw) && resMaxRaw >= 0) ? +resMaxRaw.toFixed(2) : null;
   const resRaw = parseFloat($('vres').value);
-  const reserveLit = (Number.isFinite(resRaw) && resRaw >= 0) ? +resRaw.toFixed(2) : null;
+  let reserveLit = (Number.isFinite(resRaw) && resRaw >= 0) ? +resRaw.toFixed(2) : null;
+  if (reserveLit === null && reserveMin !== null && reserveMax !== null) {
+    reserveLit = +((reserveMin + reserveMax) / 2).toFixed(2);
+  } else if (reserveLit === null && reserveMin !== null) {
+    reserveLit = reserveMin;
+  } else if (reserveLit === null && reserveMax !== null) {
+    reserveLit = reserveMax;
+  }
   if (!name) return;
 
   const shortWords = name.split(/\s+/).slice(0, 2).join(' ');
 
   if (idEdit) {
     vehicles = vehicles.map(v => v.id === idEdit
-      ? {...v, name, short: v.preset ? v.short : shortWords, kind, fuels, maxPoints, tankCap, reserveLit}
+      ? {...v, name, short: v.preset ? v.short : shortWords, kind, fuels, maxPoints, tankCap, reserveLit, reserveMin, reserveMax}
       : v
     );
   } else {
@@ -1675,6 +1744,8 @@ $('vehicleform').onsubmit = e => {
       maxPoints,
       tankCap,
       reserveLit,
+      reserveMin,
+      reserveMax,
       preset: null
     });
     selected = uniqueId;
@@ -1701,7 +1772,10 @@ function editVehicle(id) {
   const resL = getEffectiveReserveLit(v);
   $('vtank').value = cap ? cap : '';
   $('vres').value = (resL !== null && resL !== undefined) ? resL : '';
+  $('vresmin').value = (v.reserveMin !== null && v.reserveMin !== undefined) ? v.reserveMin : '';
+  $('vresmax').value = (v.reserveMax !== null && v.reserveMax !== undefined) ? v.reserveMax : '';
   $('vname').focus();
+  updateVehicleFormPreview();
 }
 
 function deleteVehicle(id) {
