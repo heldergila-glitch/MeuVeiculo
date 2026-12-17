@@ -7,42 +7,62 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Combustível">
-<title>Meu Combustível</title>
+<title>Meu Combustível v3</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#17212b;background:#f2f5f7}
 *{box-sizing:border-box}
 body{margin:0}
-.wrap{max-width:850px;margin:auto;padding:16px}
+.wrap{max-width:880px;margin:auto;padding:16px}
 header,.card{background:white;border:1px solid #dce4e9;border-radius:14px;padding:15px;margin-bottom:12px}
 header{background:#173247;color:white;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{margin:0;font-size:24px}
-h2{font-size:18px;margin:0 0 12px}
+h2{font-size:17px;margin:0 0 11px}
 h3{font-size:15px;margin:0 0 8px}
 .muted{font-size:12px;color:#697985}
-button{padding:10px 13px;border:1px solid #cbd6dd;border-radius:9px;background:white;color:#17212b;font-weight:650;cursor:pointer;transition:background .15s,color .15s}
+button{padding:10px 13px;border:1px solid #cbd6dd;border-radius:9px;background:white;color:#17212b;font-weight:650;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 button.active,.primary{background:#176b8b;color:white;border-color:#176b8b}
 button.active .muted{color:#d8eef7}
 button.danger{color:#b42318;border-color:#fecdca}
-button.small{padding:7px 10px;font-size:12px}
+button.small{padding:6px 10px;font-size:12px}
+button.chip{padding:5px 9px;font-size:12px;border-radius:99px;background:#f4f8fa;border-color:#cbd6dd;font-weight:600}
+button.chip:hover{background:#e3eff5;border-color:#176b8b}
+button.chip.active{background:#176b8b;color:white;border-color:#176b8b}
 nav,.actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .vehicle-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.v-btn{flex:1;min-width:155px;text-align:left}
+.v-btn{flex:1;min-width:160px;text-align:left}
 .metric{background:#edf3f6;border-radius:10px;padding:12px}
-.metric strong{font-size:20px;display:block;margin-top:2px}
+.metric strong{font-size:19px;display:block;margin-top:2px}
+.metric .sub{font-size:11px;color:#5b6b77;margin-top:2px}
 input,select{width:100%;padding:10px;border:1px solid #cbd6dd;border-radius:8px;background:white;font:inherit}
 label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
 .entry{padding:12px 0;border-bottom:1px solid #e5eaee}
 .entry:last-child{border:0}
-.badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:600;background:#e6f4ea;color:#137333;margin-left:6px;vertical-align:middle}
+.badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:600;background:#e6f4ea;color:#137333;margin-left:5px;vertical-align:middle}
 .badge.est{background:#fef7e0;color:#b06000}
 .badge.info{background:#e8f1f5;color:#176b8b}
+.badge.cycle{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.badge.route{background:#f1f5f9;color:#334155}
 .note{margin-top:5px;font-size:13px;color:#344054;background:#f8fafc;padding:6px 9px;border-radius:6px;border-left:3px solid #cbd6dd}
 .warn-box{margin-top:8px;font-size:12px;color:#7a2e0e;background:#fff6ed;padding:8px 10px;border-radius:8px;border:1px solid #fed7aa}
+.backup-alert{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff8eb;border:1px solid #f5d08a;color:#78350f;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:13px}
 .stretch-bar{margin-top:6px;font-size:12px;color:#1e293b;background:#f1f6f9;padding:6px 9px;border-radius:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cycle-bar{margin-top:5px;font-size:12px;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;padding:6px 9px;border-radius:7px}
 .flex-box{margin-top:10px;background:#f4f9fb;border:1px solid #cbe0e9;border-radius:10px;padding:11px}
 .flex-result{margin-top:8px;font-size:13px;padding:8px 10px;border-radius:8px;background:white;border:1px solid #dce4e9}
+.auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px}
+.auto-item{background:#f7fafc;border:1px solid #dde6ec;border-radius:10px;padding:11px}
+.quick-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.route-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hint-inline{font-size:11px;color:#526573;margin-top:4px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.link-btn{background:none;border:0;padding:0;color:#176b8b;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#475569;margin-top:6px}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.chart-inspect{margin-top:7px;font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;color:#334155}
+.st-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf2f5;flex-wrap:wrap}
+.st-row:last-child{border:0}
 .hidden{display:none!important}
 
 /* Seletor Visual LCD Palio (Âmbar) */
@@ -56,7 +76,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .lcd-seg.res.lit{border-style:solid;background:#591c0b;color:#ffd5b8}
 .lcd-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:5px;opacity:.9}
 
-/* Seletor Visual Analógico Lead 110 (Fundo Escuro + Reserva Vermelha + Traços Brancos) */
+/* Seletor Visual Analógico Lead 110 */
 .lead-box{background:#23272b;border:2px solid #454d55;border-radius:12px;padding:12px;margin-top:10px;color:#f1f5f9}
 .lead-bars{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding-bottom:4px}
 .lead-seg{flex:1;min-width:28px;border:2px solid rgba(255,255,255,0.35);border-radius:4px;background:rgba(255,255,255,0.08);color:#e2e8f0;font-size:11px;font-weight:750;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s,border-color .1s}
@@ -67,7 +87,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .lead-seg.res.lit{background:#d9483b;color:#ffffff;border-color:#ff6b5e}
 .lead-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:6px;color:#cbd5e1}
 
-/* Seletor Visual Genérico para Novos Veículos */
+/* Seletor Visual Genérico */
 .custom-gauge-box{background:#eef4f8;border:2px solid #b8cbd6;border-radius:12px;padding:12px;margin-top:10px;color:#17212b}
 .custom-bars{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;padding-bottom:4px}
 .custom-seg{flex:1;min-width:24px;border:2px solid #476072;border-radius:4px;background:white;color:#17212b;font-size:10px;font-weight:750;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s}
@@ -76,8 +96,9 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .custom-seg.res{border-color:#c93b2b;background:#fff1ef;color:#a82012;height:24px;min-width:34px}
 .custom-seg.res.lit{background:#c93b2b;color:white;border-color:#c93b2b}
 
-@media(max-width:560px){
+@media(max-width:620px){
   .wrap{padding:10px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row{grid-template-columns:1fr}
   .lcd-seg{min-width:18px;font-size:9px}
   .lead-seg{min-width:24px;font-size:10px}
@@ -91,7 +112,13 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
       <h1>⛽ Meu Combustível</h1>
       <div id="header-vehicles" style="font-size:13px;opacity:.88;margin-top:3px">Fiat Palio Fire Way 2015 · Honda Lead 110 2014</div>
     </div>
+    <div style="font-size:12px;opacity:.85">v3 · Offline</div>
   </header>
+
+  <div id="backup-banner" class="backup-alert hidden">
+    <span id="banner-backup-msg">Você tem novos registros ainda sem cópia de segurança externa.</span>
+    <button type="button" class="small primary" id="banner-export-btn">Exportar backup agora</button>
+  </div>
 
   <div class="vehicle-bar" id="vehicle-bar"></div>
 
@@ -104,36 +131,68 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
   </nav>
 
   <section id="dash">
-    <div class="row" style="margin-bottom:10px">
+    <div class="row" style="margin-bottom:10px;align-items:center">
       <h2 id="heading" style="margin:0">Visão geral</h2>
       <select id="period" style="max-width:210px;justify-self:end"><option value="all">Todo período</option></select>
     </div>
+
     <div class="grid">
-      <div class="metric"><small>Total gasto</small><strong id="spent">R$ 0,00</strong></div>
-      <div class="metric"><small>Distância avaliada</small><strong id="km">0 km</strong></div>
-      <div class="metric"><small>Custo médio / km</small><strong id="cpk">—</strong></div>
-      <div class="metric"><small>Litros comprados</small><strong id="liters">0 L</strong></div>
-      <div class="metric"><small>Registros</small><strong id="count">0</strong></div>
+      <div class="metric"><small>Total gasto</small><strong id="spent">R$ 0,00</strong><div class="sub" id="spent-sub">no período</div></div>
+      <div class="metric"><small>Distância avaliada</small><strong id="km">0 km</strong><div class="sub" id="km-sub">trechos fechados</div></div>
+      <div class="metric"><small>Custo médio / km</small><strong id="cpk">—</strong><div class="sub" id="cpk-sub">por km rodado</div></div>
+      <div class="metric"><small>Litros comprados</small><strong id="liters">0 L</strong><div class="sub" id="liters-sub">abastecidos</div></div>
+      <div class="metric"><small>Ritmo médio</small><strong id="pace">—</strong><div class="sub" id="pace-sub">rodagem e projeção</div></div>
+      <div class="metric"><small>Registros</small><strong id="count">0</strong><div class="sub" id="count-sub">abastecimentos</div></div>
     </div>
-    <div class="card" style="margin-top:12px">
-      <h2>Consumo e eficiência por combustível</h2>
+
+    <div class="card" style="margin-top:12px" id="autonomy-card">
+      <h2>🧭 Autonomia estimada do último abastecimento</h2>
+      <div id="autonomy-content" class="auto-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="chart-head">
+        <h2 style="margin:0">📈 Evolução visual</h2>
+        <div style="display:flex;gap:5px">
+          <button type="button" class="small active" data-chart-mode="cons">Consumo (km/L)</button>
+          <button type="button" class="small" data-chart-mode="price">Preço (R$/L)</button>
+        </div>
+      </div>
+      <div id="svg-chart-wrap"></div>
+    </div>
+
+    <div class="card">
+      <h2>Consumo, perfil de uso e comparador Flex</h2>
       <div id="stats"></div>
     </div>
+
+    <div class="card" id="station-card">
+      <h2>🏪 Ranking por posto</h2>
+      <div id="station-stats"></div>
+    </div>
+
     <div class="card">
       <h2>Últimos abastecimentos</h2>
       <div id="recent"></div>
     </div>
+
     <p class="muted">
-      <b>Como o consumo é calculado:</b> Entre dois tanques cheios consecutivos, usam-se os litros repostos no fechamento. Em abastecimentos parciais que retornam exatamente ao mesmo ponto do marcador antes de abastecer (ou com troca de combustível sem encher), usam-se os litros colocados no início do trecho.
+      <b>Motor de precisão v3:</b> Fecha automaticamente ciclos exatos acumulados mesmo quando há vários abastecimentos parciais entre dois tanques cheios ou entre dois registros no mesmo ponto do marcador. Nos trechos abertos com pontos diferentes, utiliza a capacidade do tanque para calibrar a estimativa.
     </p>
   </section>
 
   <section id="hist" class="hidden">
-    <div class="row" style="margin-bottom:10px">
+    <div class="row" style="margin-bottom:10px;align-items:center">
       <h2 style="margin:0">Histórico</h2>
-      <div style="display:flex;gap:8px;justify-self:end;width:100%;max-width:430px">
-        <input id="search" type="search" placeholder="Buscar nota, data ou combustível..." style="flex:1">
-        <select id="filter" style="max-width:185px"></select>
+      <div style="display:flex;gap:7px;justify-self:end;width:100%;max-width:520px;flex-wrap:wrap">
+        <input id="search" type="search" placeholder="Buscar posto, nota, data..." style="flex:1;min-width:160px">
+        <select id="route-filter" style="max-width:135px">
+          <option value="all">Todo uso</option>
+          <option value="urbano">🏙️ Urbano</option>
+          <option value="estrada">🛣️ Estrada</option>
+          <option value="misto">🔀 Misto</option>
+        </select>
+        <select id="filter" style="max-width:165px"></select>
       </div>
     </div>
     <div class="card" id="list"></div>
@@ -148,7 +207,11 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 
       <div class="row">
         <div><label for="date">Data</label><input id="date" type="date" required></div>
-        <div><label for="odo">Quilometragem no painel (km)</label><input id="odo" type="number" inputmode="numeric" min="0" step="1" required></div>
+        <div>
+          <label for="odo">Quilometragem no painel (km)</label>
+          <input id="odo" type="number" inputmode="numeric" min="0" step="1" required>
+          <div class="hint-inline" id="odo-hint"></div>
+        </div>
       </div>
 
       <div class="row">
@@ -157,19 +220,46 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
           <select id="fuel"><option>Gasolina</option><option>Etanol</option><option>Outro</option></select>
         </div>
         <div>
-          <label for="qty">Litros (auto se preencher Preço e Total)</label>
-          <input id="qty" type="number" inputmode="decimal" min="0.001" step="0.001" placeholder="Ex.: 7,587" required>
+          <label for="price">Preço por litro (R$)</label>
+          <input id="price" type="number" inputmode="decimal" min="0.001" step="0.001" placeholder="Ex.: 6,590" required>
+          <div class="hint-inline" id="price-hint"></div>
         </div>
       </div>
 
       <div class="row">
         <div>
-          <label for="price">Preço por litro (R$)</label>
-          <input id="price" type="number" inputmode="decimal" min="0.001" step="0.001" placeholder="Ex.: 6,590" required>
-        </div>
-        <div>
           <label for="total">Valor pago (R$)</label>
           <input id="total" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Ex.: 50,00" required>
+          <div class="quick-chips" id="quick-totals">
+            <button type="button" class="chip" data-qval="20">R$ 20</button>
+            <button type="button" class="chip" data-qval="30">R$ 30</button>
+            <button type="button" class="chip" data-qval="50">R$ 50</button>
+            <button type="button" class="chip" data-qval="100">R$ 100</button>
+            <button type="button" class="chip" data-qval="150">R$ 150</button>
+          </div>
+        </div>
+        <div>
+          <label for="qty">Litros (calculado automaticamente)</label>
+          <input id="qty" type="number" inputmode="decimal" min="0.001" step="0.001" placeholder="Ex.: 7,587" required>
+          <div class="hint-inline"><span class="muted">Altere qualquer par (Preço, Valor ou Litros)</span></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:4px">
+        <div>
+          <label for="station">Posto / Bandeira (opcional)</label>
+          <input id="station" list="station-suggestions" placeholder="Ex.: Posto Shell Centro">
+          <datalist id="station-suggestions"></datalist>
+        </div>
+        <div>
+          <label>Uso no trecho recém-percorrido (opcional)</label>
+          <input type="hidden" id="route" value="">
+          <div class="route-group" id="route-buttons">
+            <button type="button" class="chip active" data-route="">Não inf.</button>
+            <button type="button" class="chip" data-route="urbano">🏙️ Urbano</button>
+            <button type="button" class="chip" data-route="estrada">🛣️ Estrada</button>
+            <button type="button" class="chip" data-route="misto">🔀 Misto</button>
+          </div>
         </div>
       </div>
 
@@ -232,10 +322,10 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
       </label>
 
       <label for="notes">Observações</label>
-      <input id="notes" placeholder="Opcional (ex.: posto, calibragem, uso urbano/estrada)">
+      <input id="notes" placeholder="Opcional (ex.: calibragem, ar-condicionado ligado, trânsito pesado)">
 
       <div class="actions">
-        <button class="primary" type="submit">Salvar</button>
+        <button class="primary" type="submit">Salvar abastecimento</button>
         <button type="button" id="clear">Limpar / Cancelar</button>
       </div>
     </form>
@@ -266,13 +356,19 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
             <input id="vfuels" placeholder="Ex.: Gasolina e etanol">
           </div>
           <div>
-            <label for="vpoints">Quantos pontos tem depois da reserva? *</label>
+            <label for="vpoints">Pontos no marcador após a reserva *</label>
             <input id="vpoints" type="number" inputmode="numeric" min="1" max="30" step="1" value="8" required>
           </div>
         </div>
 
-        <div class="muted" style="margin-top:4px">
-          Informe quantos pontos/tracinhos existem <b>acima da reserva</b> no marcador do painel (ex.: <b>8</b> se houver 8 marcas após a reserva; <b>0</b> é sempre a reserva).
+        <div class="row">
+          <div>
+            <label for="vtank">Capacidade total do tanque em litros (opcional)</label>
+            <input id="vtank" type="number" inputmode="decimal" min="2" max="200" step="0.1" placeholder="Ex.: 48 ou 6,5">
+          </div>
+          <div class="muted" style="padding-top:24px">
+            Usada para estimar litros restantes pelo marcador em abastecimentos parciais e calcular autonomia do tanque cheio.
+          </div>
         </div>
 
         <div class="actions">
@@ -290,10 +386,11 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 
   <section id="backup" class="hidden">
     <div class="card">
-      <h2>Backup e Dados</h2>
-      <p class="muted">Os dados ficam salvos localmente neste navegador. Exporte cópias de segurança regularmente.</p>
+      <h2>Backup e Proteção de Dados</h2>
+      <p class="muted">Os dados ficam salvos localmente neste navegador. Exporte cópias de segurança regularmente para não perder seu histórico.</p>
+      <div id="backup-status-box" class="note" style="margin:10px 0 14px"></div>
       <div class="actions">
-        <button class="primary" id="export">Exportar JSON</button>
+        <button class="primary" id="export">Exportar JSON completo</button>
         <button id="csv">Exportar CSV (Excel)</button>
       </div>
       <label for="import">Importar backup (.json)</label>
@@ -309,29 +406,31 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 <script>
 const KEY = 'meu_combustivel_v1';
 const VKEY = 'meu_combustivel_vehicles_v1';
+const META_KEY = 'meu_combustivel_meta_v1';
 const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const ROUTE_LABELS = {urbano: '🏙️ Urbano', estrada: '🛣️ Estrada', misto: '🔀 Misto'};
+const FUEL_COLORS = {Gasolina: '#176b8b', Etanol: '#15803d', Outro: '#6d28d9'};
 
 const defaultVehicles = [
-  {id:'car', name:'Fiat Palio Fire Way 2015', short:'Palio 2015', kind:'car', fuels:'Gasolina e etanol', maxPoints:14, preset:'palio'},
-  {id:'bike', name:'Honda Lead 110 2014', short:'Lead 110', kind:'bike', fuels:'Gasolina', maxPoints:8, preset:'lead'}
+  {id:'car', name:'Fiat Palio Fire Way 2015', short:'Palio 2015', kind:'car', fuels:'Gasolina e etanol', maxPoints:14, tankCap:48, preset:'palio'},
+  {id:'bike', name:'Honda Lead 110 2014', short:'Lead 110', kind:'bike', fuels:'Gasolina', maxPoints:8, tankCap:6.5, preset:'lead'}
 ];
 
 const initial = [
-  {id:'c1',v:'car',d:'2026-10-24',odo:185386,f:'Gasolina',l:7.520,p:+(50/7.520).toFixed(3),t:50,pt:null,full:false,n:'Referência inicial'},
-  {id:'c2',v:'car',d:'2026-11-01',odo:185537,f:'Gasolina',l:+(50/6.59).toFixed(3),p:6.59,t:50,pt:null,full:false,n:''},
-  {id:'c3',v:'car',d:'2026-11-18',odo:185724,f:'Etanol',l:+(50/4.91).toFixed(3),p:4.91,t:50,pt:null,full:false,n:'Troca para etanol'},
-  {id:'c4',v:'car',d:'2026-11-21',odo:185818,f:'Gasolina',l:+(50/6.59).toFixed(3),p:6.59,t:50,pt:null,full:false,n:'Troca para gasolina'},
-  {id:'m1',v:'bike',d:'2026-07-06',odo:48776,f:'Gasolina',l:5.49,p:+(36.73/5.49).toFixed(3),t:36.73,pt:null,full:false,n:''},
-  {id:'m2',v:'bike',d:'2026-07-24',odo:48981,f:'Gasolina',l:6.057,p:+(41.13/6.057).toFixed(3),t:41.13,pt:null,full:false,n:''},
-  {id:'m3',v:'bike',d:'2026-08-18',odo:49174,f:'Gasolina',l:6.190,p:+(41.41/6.190).toFixed(3),t:41.41,pt:null,full:false,n:''},
-  {id:'m4',v:'bike',d:'2026-09-04',odo:49362,f:'Gasolina',l:5.400,p:+(35.59/5.400).toFixed(3),t:35.59,pt:null,full:false,n:''},
-  {id:'m5',v:'bike',d:'2026-09-21',odo:49558,f:'Gasolina',l:5.690,p:+(37.50/5.690).toFixed(3),t:37.50,pt:null,full:false,n:''},
-  {id:'m6',v:'bike',d:'2026-10-01',odo:49788,f:'Gasolina',l:6.480,p:+(43.09/6.480).toFixed(3),t:43.09,pt:null,full:false,n:''},
-  {id:'m7',v:'bike',d:'2026-10-15',odo:49997,f:'Gasolina',l:5.972,p:+(39.71/5.972).toFixed(3),t:39.71,pt:null,full:false,n:''},
-  {id:'m8',v:'bike',d:'2026-11-09',odo:50267,f:'Gasolina',l:+(5.257+15/6.59).toFixed(3),p:+((34.67+15)/(5.257+15/6.59)).toFixed(3),t:49.67,pt:null,full:false,n:'R$ 34,67 + R$ 15,00 a R$ 6,59/L'}
+  {id:'c1',v:'car',d:'2026-10-24',odo:185386,f:'Gasolina',l:7.520,p:+(50/7.520).toFixed(3),t:50,pt:null,full:false,st:'',rt:'',n:'Referência inicial'},
+  {id:'c2',v:'car',d:'2026-11-01',odo:185537,f:'Gasolina',l:+(50/6.59).toFixed(3),p:6.59,t:50,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'c3',v:'car',d:'2026-11-18',odo:185724,f:'Etanol',l:+(50/4.91).toFixed(3),p:4.91,t:50,pt:null,full:false,st:'',rt:'',n:'Troca para etanol'},
+  {id:'c4',v:'car',d:'2026-11-21',odo:185818,f:'Gasolina',l:+(50/6.59).toFixed(3),p:6.59,t:50,pt:null,full:false,st:'',rt:'',n:'Troca para gasolina'},
+  {id:'m1',v:'bike',d:'2026-07-06',odo:48776,f:'Gasolina',l:5.49,p:+(36.73/5.49).toFixed(3),t:36.73,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'m2',v:'bike',d:'2026-07-24',odo:48981,f:'Gasolina',l:6.057,p:+(41.13/6.057).toFixed(3),t:41.13,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'m3',v:'bike',d:'2026-08-18',odo:49174,f:'Gasolina',l:6.190,p:+(41.41/6.190).toFixed(3),t:41.41,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'m4',v:'bike',d:'2026-09-04',odo:49362,f:'Gasolina',l:5.400,p:+(35.59/5.400).toFixed(3),t:35.59,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'m5',v:'bike',d:'2026-09-21',odo:49558,f:'Gasolina',l:5.690,p:+(37.50/5.690).toFixed(3),t:37.50,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'m6',v:'bike',d:'2026-10-01',odo:49788,f:'Gasolina',l:6.480,p:+(43.09/6.480).toFixed(3),t:43.09,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'m7',v:'bike',d:'2026-10-15',odo:49997,f:'Gasolina',l:5.972,p:+(39.71/5.972).toFixed(3),t:39.71,pt:null,full:false,st:'',rt:'',n:''},
+  {id:'m8',v:'bike',d:'2026-11-09',odo:50267,f:'Gasolina',l:+(5.257+15/6.59).toFixed(3),p:+((34.67+15)/(5.257+15/6.59)).toFixed(3),t:49.67,pt:null,full:false,st:'',rt:'',n:'R$ 34,67 + R$ 15,00 a R$ 6,59/L'}
 ];
 
-// Manifest Web App dinâmico para instalação como app na tela inicial
 (function injectManifest() {
   try {
     const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="26" fill="#173247"/><text x="64" y="84" font-size="68" text-anchor="middle">⛽</text></svg>`;
@@ -366,33 +465,67 @@ try {
   data = initial.slice();
 }
 
+let meta;
+try {
+  meta = JSON.parse(localStorage.getItem(META_KEY)) || {lastBackupAt: null, pendingChanges: 0};
+} catch (e) {
+  meta = {lastBackupAt: null, pendingChanges: 0};
+}
+
 let selected = 'all';
+let chartMode = 'cons';
 let editedFields = [];
+let priceAutoFilled = false;
 const flexSimPrices = {};
+let chartPointsLookup = [];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmt = n => Number(n || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmt1 = n => Number(n || 0).toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const lit = n => Number(n || 0).toLocaleString('pt-BR', {minimumFractionDigits: 3, maximumFractionDigits: 3});
 const money = n => 'R$ ' + fmt(n);
 const fmtDate = s => String(s || '').split('-').reverse().join('/');
+const hasPt = x => x && x.pt !== null && x.pt !== undefined && x.pt !== '' && Number.isFinite(Number(x.pt));
 const todayISO = () => {
   const d = new Date();
   const off = d.getTimezoneOffset();
   return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
 };
 
-// Reconstrói automaticamente veículos ausentes (ex.: ao importar backup JSON antigo só com registros)
+function getEffectiveTankCap(vObj) {
+  if (Number(vObj.tankCap) > 0) return Number(vObj.tankCap);
+  if (vObj.preset === 'palio') return 48;
+  if (vObj.preset === 'lead') return 6.5;
+  return null;
+}
+
+function volAtPoint(vObj, pt) {
+  const cap = getEffectiveTankCap(vObj);
+  if (!cap) return null;
+  const max = Math.max(1, Number(vObj.maxPoints) || 8);
+  const clamped = Math.min(max, Math.max(0, Number(pt)));
+  const resVol = cap * 0.145;
+  return resVol + (clamped / max) * (cap - resVol);
+}
+
 function ensureVehiclesIntegrity() {
   const known = new Set(vehicles.map(v => v.id));
   let changed = false;
+  vehicles = vehicles.map(v => {
+    if (v.tankCap === undefined) {
+      const fallbackCap = v.preset === 'palio' ? 48 : v.preset === 'lead' ? 6.5 : null;
+      return {...v, tankCap: fallbackCap};
+    }
+    return v;
+  });
   for (const rec of data) {
     if (rec && rec.v && !known.has(rec.v)) {
       const def = defaultVehicles.find(d => d.id === rec.v);
       if (def) {
         vehicles.push({...def});
       } else {
-        const maxPt = Math.max(8, ...data.filter(x => x.v === rec.v && Number.isFinite(Number(x.pt))).map(x => Number(x.pt)));
+        const maxPt = Math.max(8, ...data.filter(x => x.v === rec.v && hasPt(x)).map(x => Number(x.pt)));
         const pretty = String(rec.v).replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
         vehicles.push({
           id: rec.v,
@@ -401,6 +534,7 @@ function ensureVehiclesIntegrity() {
           kind: 'car',
           fuels: 'Gasolina e etanol',
           maxPoints: Math.min(30, maxPt || 8),
+          tankCap: null,
           preset: null
         });
       }
@@ -421,17 +555,13 @@ function getVehicle(id) {
     kind: id === 'bike' ? 'bike' : 'car',
     fuels: 'Gasolina',
     maxPoints: 14,
+    tankCap: null,
     preset: null
   };
 }
 
-function vIcon(vObj) {
-  return vObj.kind === 'bike' ? '🛵' : '🚗';
-}
-
-function vShort(vObj) {
-  return vObj.short || vObj.name;
-}
+const vIcon = vObj => vObj.kind === 'bike' ? '🛵' : '🚗';
+const vShort = vObj => vObj.short || vObj.name;
 
 function formatPointsLabel(vId, pt) {
   if (pt === null || pt === undefined || pt === '') return 'Ponto não informado';
@@ -453,6 +583,47 @@ function formatPointsLabel(vId, pt) {
   if (n === 0) return 'Reserva (0 pts após a reserva)';
   if (n === max) return `${n}/${max} pts (Tanque cheio F)`;
   return `${n}/${max} ponto(s) após a reserva`;
+}
+
+function saveMeta() {
+  localStorage.setItem(META_KEY, JSON.stringify(meta));
+  updateBackupStatusUI();
+}
+
+function save(markChange = false) {
+  if (markChange) {
+    meta.pendingChanges = (Number(meta.pendingChanges) || 0) + 1;
+  }
+  localStorage.setItem(KEY, JSON.stringify(data));
+  localStorage.setItem(VKEY, JSON.stringify(vehicles));
+  saveMeta();
+  $('notice').textContent = 'Salvo localmente às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '.';
+}
+
+function updateBackupStatusUI() {
+  const pending = Number(meta.pendingChanges) || 0;
+  const lastAt = meta.lastBackupAt ? new Date(meta.lastBackupAt) : null;
+  const daysSince = lastAt ? Math.floor((Date.now() - lastAt.getTime()) / 86400000) : null;
+
+  const needAlert = pending >= 5 || (pending > 0 && (daysSince === null || daysSince >= 30));
+  $('backup-banner').classList.toggle('hidden', !needAlert);
+  if (needAlert) {
+    $('banner-backup-msg').textContent = lastAt
+      ? `⚠️ ${pending} alteração(ões) desde o último backup (feito há ${daysSince} dia(s)). Exporte um JSON para garantir seus dados.`
+      : `⚠️ Você já fez ${pending} alteração(ões) sem nenhum backup exportado ainda.`;
+  }
+
+  if ($('backup-status-box')) {
+    const lastStr = lastAt
+      ? `${lastAt.toLocaleDateString('pt-BR')} às ${lastAt.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})}`
+      : 'Nenhum backup exportado neste navegador';
+    $('backup-status-box').innerHTML = `<b>Status atual:</b> Último backup: ${esc(lastStr)} · Alterações pendentes: <b>${pending}</b>`;
+  }
+}
+
+function updateStationSuggestions() {
+  const stations = [...new Set(data.map(x => String(x.st || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  $('station-suggestions').innerHTML = stations.map(s => `<option value="${esc(s)}"></option>`).join('');
 }
 
 function buildCustomGaugeBars(maxPoints) {
@@ -551,12 +722,6 @@ function syncGauges() {
   $('full-gauge-warn').classList.toggle('hidden', !(pt !== null && !isNaN(pt) && pt >= max));
 }
 
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(data));
-  localStorage.setItem(VKEY, JSON.stringify(vehicles));
-  $('notice').textContent = 'Salvo neste navegador às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '.';
-}
-
 function syncVehicleSelectors() {
   if (selected !== 'all' && !vehicles.some(v => v.id === selected)) {
     selected = 'all';
@@ -566,11 +731,15 @@ function syncVehicleSelectors() {
 
   $('vehicle-bar').innerHTML = [
     `<button type="button" class="v-btn ${selected === 'all' ? 'active' : ''}" onclick="choose('all')">📊 <b>Todos</b><div class="muted">Visão geral (${vehicles.length})</div></button>`,
-    ...vehicles.map(v => `
+    ...vehicles.map(v => {
+      const cap = getEffectiveTankCap(v);
+      const capTxt = cap ? ` · ${String(cap).replace('.', ',')} L` : '';
+      return `
       <button type="button" class="v-btn ${selected === v.id ? 'active' : ''}" onclick="choose('${esc(v.id)}')">
         ${vIcon(v)} <b>${esc(vShort(v))}</b>
-        <div class="muted">${esc(v.fuels || 'Combustível')} · ${Number(v.maxPoints) || 8} pts pós-reserva</div>
-      </button>`)
+        <div class="muted">${esc(v.fuels || 'Combustível')} · ${Number(v.maxPoints) || 8} pts${esc(capTxt)}</div>
+      </button>`;
+    })
   ].join('');
 
   const prevFormVal = $('vehicle').value;
@@ -606,64 +775,217 @@ function updatePeriodOptions() {
   sel.value = months.includes(current) ? current : 'all';
 }
 
-// Calcula intervalos físicos entre registros consecutivos de um veículo
+// Estima litros brutos de um único passo prev -> curr (usado em trechos abertos ou como peso relativo dentro de ciclos)
+function rawStepEstimate(vObj, prev, curr) {
+  const km = Number(curr.odo) - Number(prev.odo);
+  const cap = getEffectiveTankCap(vObj);
+  if (cap && hasPt(curr)) {
+    let volAfterPrev = null;
+    if (prev.full) {
+      volAfterPrev = cap;
+    } else if (hasPt(prev)) {
+      volAfterPrev = Math.min(cap, volAtPoint(vObj, prev.pt) + Number(prev.l));
+    }
+    if (volAfterPrev !== null) {
+      const estL = volAfterPrev - volAtPoint(vObj, curr.pt);
+      if (estL >= 0.3 && (km / estL) >= 2.5 && (km / estL) <= 85) {
+        return {l: estL, mode: `Calibrado pelo marcador (${String(cap).replace('.', ',')} L)`, byGauge: true};
+      }
+    }
+  }
+  if (!prev.full && !curr.full && prev.f !== curr.f) {
+    return {l: Number(prev.l), mode: 'Parcial c/ troca de combustível', byGauge: false};
+  }
+  return {l: Number(curr.l), mode: 'Parcial estimado', byGauge: false};
+}
+
+// Motor v3: detecta Ciclos Fechados Exatos (Tanque Cheio -> Cheio ou Mesmo Ponto -> Mesmo Ponto com múltiplos parciais) e trechos abertos
 function computeVehicleIntervals(vId) {
+  const vObj = getVehicle(vId);
   const allOrdered = ordered(vId);
   const byEntryId = new Map();
   const list = [];
+  const n = allOrdered.length;
+  if (n < 2) return {allOrdered, list, byEntryId};
 
-  for (let i = 1; i < allOrdered.length; i++) {
-    const prev = allOrdered[i - 1];
-    const curr = allOrdered[i];
-    const km = Number(curr.odo) - Number(prev.odo);
-    if (km <= 0 || !(Number(curr.l) > 0) || !(Number(prev.l) > 0)) continue;
+  // Verifica se todos os subpassos em [a..b] têm odômetro crescente e litros válidos
+  const validSpan = (a, b) => {
+    for (let k = a + 1; k <= b; k++) {
+      if ((Number(allOrdered[k].odo) - Number(allOrdered[k - 1].odo)) <= 0) return false;
+      if (!(Number(allOrdered[k].l) > 0) || !(Number(allOrdered[k - 1].l) > 0)) return false;
+    }
+    return true;
+  };
 
-    const fullToFull = Boolean(prev.full && curr.full);
-    const hasBothPts = prev.pt !== null && prev.pt !== undefined && prev.pt !== '' &&
-                       curr.pt !== null && curr.pt !== undefined && curr.pt !== '';
-    const samePointPartial = !prev.full && hasBothPts && Number(prev.pt) === Number(curr.pt);
-    const exact = fullToFull || samePointPartial;
-    const mixed = prev.f !== curr.f;
+  let a = 0;
+  let cycleSeq = 0;
 
-    let litersUsed, costUsed, modeLabel;
-    if (fullToFull) {
-      litersUsed = Number(curr.l);
-      costUsed = (!mixed && Number(curr.t) > 0)
-        ? Number(curr.t)
-        : litersUsed * Number(prev.p || curr.p || 0);
-      modeLabel = 'Tanque cheio → cheio';
-    } else if (samePointPartial) {
-      litersUsed = Number(prev.l);
-      costUsed = Number(prev.t) > 0 ? Number(prev.t) : litersUsed * Number(prev.p || 0);
-      modeLabel = 'Mesmo ponto no marcador';
-    } else if (!prev.full && !curr.full && mixed) {
-      litersUsed = Number(prev.l);
-      costUsed = Number(prev.t) > 0 ? Number(prev.t) : litersUsed * Number(prev.p || 0);
-      modeLabel = 'Parcial c/ troca de combustível';
-    } else {
-      litersUsed = Number(curr.l);
-      costUsed = (!mixed && Number(curr.t) > 0)
-        ? Number(curr.t)
-        : litersUsed * Number(prev.p || curr.p || 0);
-      modeLabel = 'Parcial estimado';
+  while (a < n - 1) {
+    const startRec = allOrdered[a];
+    let closedType = null;
+    let b = -1;
+
+    // Prioridade 1: Ciclo Fechado Tanque Cheio -> Tanque Cheio (1 ou vários abastecimentos)
+    if (startRec.full) {
+      for (let j = a + 1; j < n; j++) {
+        if (!validSpan(j - 1, j)) break;
+        if (allOrdered[j].full) {
+          b = j;
+          closedType = 'full';
+          break;
+        }
+      }
     }
 
-    const item = {
-      entryId: curr.id,
-      prevId: prev.id,
-      d: curr.d,
-      km,
-      l: litersUsed,
-      cost: costUsed,
-      avg: km / litersUsed,
-      cpk: costUsed / km,
-      f: prev.f,
-      mixed,
-      exact,
-      modeLabel
-    };
-    byEntryId.set(curr.id, item);
-    list.push(item);
+    // Prioridade 2: Ciclo Fechado Mesmo Ponto -> Mesmo Ponto antes de abastecer (sem encher no meio)
+    if (b === -1 && !startRec.full && hasPt(startRec)) {
+      const targetPt = Number(startRec.pt);
+      for (let j = a + 1; j < n; j++) {
+        if (!validSpan(j - 1, j)) break;
+        if (hasPt(allOrdered[j]) && Number(allOrdered[j].pt) === targetPt) {
+          b = j;
+          closedType = 'point';
+          break;
+        }
+        if (allOrdered[j].full) break; // Encheu o tanque antes de retornar ao mesmo ponto
+      }
+    }
+
+    if (b !== -1 && closedType) {
+      cycleSeq++;
+      const cycleId = `${vId}_cyc_${cycleSeq}`;
+      const stepsCount = b - a;
+      const totalKm = Number(allOrdered[b].odo) - Number(allOrdered[a].odo);
+
+      // Litros exatos consumidos no ciclo fechado
+      let totalLiters = 0;
+      let totalCycleCost = 0;
+      const fuelsInCycle = new Set();
+
+      if (closedType === 'full') {
+        for (let k = a + 1; k <= b; k++) {
+          totalLiters += Number(allOrdered[k].l);
+          fuelsInCycle.add(allOrdered[k - 1].f);
+        }
+      } else {
+        for (let k = a; k <= b - 1; k++) {
+          totalLiters += Number(allOrdered[k].l);
+          fuelsInCycle.add(allOrdered[k].f);
+        }
+      }
+
+      const singleFuel = fuelsInCycle.size === 1;
+
+      // Pesos relativos para distribuir os litros exatos do ciclo entre cada subpasso
+      const rawWeights = [];
+      for (let k = a + 1; k <= b; k++) {
+        const kmStep = Number(allOrdered[k].odo) - Number(allOrdered[k - 1].odo);
+        if (stepsCount === 1) {
+          rawWeights.push(1);
+        } else {
+          const est = rawStepEstimate(vObj, allOrdered[k - 1], allOrdered[k]);
+          rawWeights.push(est.byGauge ? est.l : kmStep);
+        }
+      }
+      const weightSum = rawWeights.reduce((s, w) => s + w, 0) || 1;
+
+      for (let k = a + 1; k <= b; k++) {
+        const prev = allOrdered[k - 1];
+        const curr = allOrdered[k];
+        const km = Number(curr.odo) - Number(prev.odo);
+        const share = rawWeights[k - (a + 1)] / weightSum;
+        const litersUsed = totalLiters * share;
+
+        let unitPrice = Number(prev.p || curr.p || 0);
+        if (closedType === 'full' && stepsCount === 1 && prev.f === curr.f && Number(curr.t) > 0) {
+          unitPrice = Number(curr.t) / litersUsed;
+        } else if (closedType === 'point' && stepsCount === 1 && Number(prev.t) > 0) {
+          unitPrice = Number(prev.t) / litersUsed;
+        }
+        const costUsed = litersUsed * unitPrice;
+        totalCycleCost += costUsed;
+
+        const modeLabel = stepsCount === 1
+          ? (closedType === 'full' ? 'Tanque cheio → cheio' : 'Mesmo ponto no marcador')
+          : (closedType === 'full' ? `Ciclo tanque cheio (${stepsCount} abast.)` : `Ciclo mesmo ponto (${stepsCount} abast.)`);
+
+        const isClosure = (k === b && stepsCount > 1);
+        const item = {
+          entryId: curr.id,
+          prevId: prev.id,
+          v: vId,
+          d: curr.d,
+          odo: Number(curr.odo),
+          km,
+          l: litersUsed,
+          cost: costUsed,
+          avg: km / litersUsed,
+          cpk: costUsed / km,
+          f: prev.f,
+          st: String(prev.st || '').trim(),
+          rt: String(curr.rt || '').trim(),
+          mixed: !singleFuel || (prev.f !== curr.f && stepsCount === 1 && closedType === 'full'),
+          exact: singleFuel,
+          cycleId,
+          cycleSteps: stepsCount,
+          cycleSummary: isClosure ? {
+            steps: stepsCount,
+            type: closedType,
+            km: totalKm,
+            l: totalLiters,
+            avg: totalKm / totalLiters,
+            cpk: totalCycleCost / totalKm,
+            singleFuel,
+            fromDate: allOrdered[a].d,
+            toDate: curr.d
+          } : null,
+          modeLabel
+        };
+        byEntryId.set(curr.id, item);
+        list.push(item);
+      }
+
+      a = b;
+      continue;
+    }
+
+    // Prioridade 3: Passo aberto (estimado) a -> a+1
+    if (validSpan(a, a + 1)) {
+      const prev = allOrdered[a];
+      const curr = allOrdered[a + 1];
+      const km = Number(curr.odo) - Number(prev.odo);
+      const est = rawStepEstimate(vObj, prev, curr);
+      const mixed = prev.f !== curr.f;
+      const litersUsed = est.l;
+      const costUsed = (!est.byGauge && !mixed && Number(curr.t) > 0 && litersUsed === Number(curr.l))
+        ? Number(curr.t)
+        : litersUsed * Number(prev.p || curr.p || 0);
+
+      const item = {
+        entryId: curr.id,
+        prevId: prev.id,
+        v: vId,
+        d: curr.d,
+        odo: Number(curr.odo),
+        km,
+        l: litersUsed,
+        cost: costUsed,
+        avg: km / litersUsed,
+        cpk: costUsed / km,
+        f: prev.f,
+        st: String(prev.st || '').trim(),
+        rt: String(curr.rt || '').trim(),
+        mixed,
+        exact: false,
+        cycleId: null,
+        cycleSteps: 1,
+        cycleSummary: null,
+        modeLabel: est.mode
+      };
+      byEntryId.set(curr.id, item);
+      list.push(item);
+    }
+    a++;
   }
 
   return {allOrdered, list, byEntryId};
@@ -674,13 +996,24 @@ function stats(vId, per = 'all') {
   const inPeriod = per === 'all' ? allOrdered : allOrdered.filter(x => x.d.startsWith(per));
   const intervals = per === 'all' ? list : list.filter(x => x.d.startsWith(per));
 
-  const summarize = arr => {
+  // Conta ciclos completos presentes no recorte para garantir selo Exato fiel
+  const cycleCountsInSlice = {};
+  intervals.forEach(iv => {
+    if (iv.cycleId) cycleCountsInSlice[iv.cycleId] = (cycleCountsInSlice[iv.cycleId] || 0) + 1;
+  });
+
+  const summarize = (arr, checkSliceCycles = false) => {
     const by = {};
     ['Gasolina', 'Etanol', 'Outro'].forEach(f => {
       const q = arr.filter(x => x.f === f);
       const k = q.reduce((s, x) => s + x.km, 0);
       const l = q.reduce((s, x) => s + x.l, 0);
       const c = q.reduce((s, x) => s + x.cost, 0);
+      const allExact = q.length > 0 && q.every(x => {
+        if (!x.exact) return false;
+        if (checkSliceCycles && x.cycleId && cycleCountsInSlice[x.cycleId] < x.cycleSteps) return false;
+        return true;
+      });
       by[f] = {
         km: k,
         l,
@@ -688,14 +1021,37 @@ function stats(vId, per = 'all') {
         avg: l > 0 ? k / l : null,
         cpk: k > 0 ? c / k : null,
         mixed: q.some(x => x.mixed),
-        allExact: q.length > 0 && q.every(x => x.exact)
+        cyclesClosed: q.filter(x => x.cycleSummary).length,
+        allExact
       };
     });
     return by;
   };
 
+  // Resumo por perfil de uso (Urbano / Estrada / Misto)
+  const byRoute = {};
+  ['urbano', 'estrada', 'misto'].forEach(rt => {
+    const q = intervals.filter(x => x.rt === rt);
+    const k = q.reduce((s, x) => s + x.km, 0);
+    const l = q.reduce((s, x) => s + x.l, 0);
+    const c = q.reduce((s, x) => s + x.cost, 0);
+    if (l > 0) {
+      byRoute[rt] = {km: k, l, avg: k / l, cpk: c / k, count: q.length};
+    }
+  });
+
   const kmTotal = intervals.reduce((s, x) => s + x.km, 0);
   const costEvalTotal = intervals.reduce((s, x) => s + x.cost, 0);
+
+  // Ritmo médio (km/dia) entre primeiro e último registro do recorte
+  let spanDays = 0;
+  let spanKm = 0;
+  if (inPeriod.length >= 2) {
+    const first = inPeriod[0];
+    const last = inPeriod[inPeriod.length - 1];
+    spanDays = Math.max(0, (Date.parse(last.d) - Date.parse(first.d)) / 86400000);
+    spanKm = Math.max(0, Number(last.odo) - Number(first.odo));
+  }
 
   const lastGas = [...allOrdered].reverse().find(x => x.f === 'Gasolina' && Number(x.p) > 0);
   const lastEta = [...allOrdered].reverse().find(x => x.f === 'Etanol' && Number(x.p) > 0);
@@ -704,8 +1060,10 @@ function stats(vId, per = 'all') {
     a: allOrdered,
     inPeriod,
     it: intervals,
-    by: summarize(intervals),
-    byAllTime: summarize(list),
+    allIntervals: list,
+    by: summarize(intervals, per !== 'all'),
+    byAllTime: summarize(list, false),
+    byRoute,
     lastPrices: {
       Gasolina: lastGas ? Number(lastGas.p) : 6.59,
       Etanol: lastEta ? Number(lastEta.p) : 4.79
@@ -713,7 +1071,9 @@ function stats(vId, per = 'all') {
     spent: inPeriod.reduce((s, x) => s + Number(x.t || 0), 0),
     liters: inPeriod.reduce((s, x) => s + Number(x.l || 0), 0),
     km: kmTotal,
-    evalCost: costEvalTotal
+    evalCost: costEvalTotal,
+    spanDays,
+    spanKm
   };
 }
 
@@ -741,9 +1101,260 @@ function buildFlexVerdictHtml(avgGas, avgEta, pGas, pEta) {
     </span>`;
 }
 
+function renderAutonomy(calc) {
+  const items = calc.map(({vObj, s}) => {
+    const last = s.a.at(-1);
+    if (!last) {
+      return `<div class="auto-item"><b>${vIcon(vObj)} ${esc(vShort(vObj))}</b><div class="muted" style="margin-top:4px">Sem abastecimentos registrados.</div></div>`;
+    }
+    let expAvg = s.byAllTime[last.f]?.avg || null;
+    if (!expAvg) {
+      if (last.f === 'Etanol' && s.byAllTime.Gasolina?.avg) expAvg = s.byAllTime.Gasolina.avg * 0.7;
+      else if (last.f === 'Gasolina' && s.byAllTime.Etanol?.avg) expAvg = s.byAllTime.Etanol.avg / 0.7;
+      else expAvg = s.byAllTime.Outro?.avg || null;
+    }
+
+    if (!expAvg) {
+      return `
+        <div class="auto-item">
+          <b>${vIcon(vObj)} ${esc(vShort(vObj))}</b>
+          <div class="muted" style="margin-top:4px">Último: ${fmtDate(last.d)} · ${Number(last.odo).toLocaleString('pt-BR')} km (${lit(last.l)} L de ${esc(last.f)}). Registre o próximo abastecimento para estimar autonomia.</div>
+        </div>`;
+    }
+
+    const addedKm = Math.round(Number(last.l) * expAvg);
+    const nextOdoAdded = Number(last.odo) + addedKm;
+    const cap = getEffectiveTankCap(vObj);
+    let tankLine = '';
+
+    if (cap && (last.full || hasPt(last))) {
+      const volAfter = last.full ? cap : Math.min(cap, volAtPoint(vObj, last.pt) + Number(last.l));
+      const usableToRes = Math.max(0, volAfter - cap * 0.145);
+      if (usableToRes > 0.3) {
+        const kmToRes = Math.round(usableToRes * expAvg);
+        tankLine = `<div class="muted" style="margin-top:4px">Tanque estimado pós-bomba (~${fmt1(volAfter)} L): <b>~${kmToRes.toLocaleString('pt-BR')} km até a reserva</b> (~${(Number(last.odo) + kmToRes).toLocaleString('pt-BR')} km)</div>`;
+      }
+    }
+
+    return `
+      <div class="auto-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b>${vIcon(vObj)} ${esc(vShort(vObj))}</b>
+          <span class="badge info">${esc(last.f)} · ${fmt(expAvg)} km/L</span>
+        </div>
+        <div style="margin-top:6px;font-size:13px">
+          Com os <b>${lit(last.l)} L</b> de ${fmtDate(last.d)}: <b>+${addedKm.toLocaleString('pt-BR')} km</b>
+          <div class="muted">Próxima parada estimada: <b>~${nextOdoAdded.toLocaleString('pt-BR')} km</b></div>
+        </div>
+        ${tankLine}
+      </div>`;
+  });
+
+  $('autonomy-content').innerHTML = items.join('');
+}
+
+function renderChart(calc, per) {
+  const wrap = $('svg-chart-wrap');
+  chartPointsLookup = [];
+  const seriesList = [];
+
+  if (chartMode === 'cons') {
+    calc.forEach(({vObj, s}) => {
+      ['Gasolina', 'Etanol', 'Outro'].forEach(fuel => {
+        const pts = s.it.filter(iv => iv.f === fuel).slice(-20);
+        if (pts.length) {
+          seriesList.push({
+            label: calc.length > 1 ? `${vShort(vObj)} · ${fuel}` : fuel,
+            color: vObj.kind === 'bike' && calc.length > 1 ? '#0f766e' : (FUEL_COLORS[fuel] || '#176b8b'),
+            dash: vObj.kind === 'bike' && calc.length > 1 ? '5,3' : '',
+            points: pts.map(iv => ({
+              d: iv.d,
+              val: iv.avg,
+              title: `${fmtDate(iv.d)} · ${vShort(vObj)} (${fuel}): ${fmt(iv.avg)} km/L · +${iv.km} km (${money(iv.cpk)}/km)${iv.st ? ' · ' + iv.st : ''}`
+            }))
+          });
+        }
+      });
+    });
+  } else {
+    calc.forEach(({vObj, s}) => {
+      ['Gasolina', 'Etanol', 'Outro'].forEach(fuel => {
+        const pts = s.inPeriod.filter(r => r.f === fuel && Number(r.p) > 0).slice(-20);
+        if (pts.length) {
+          seriesList.push({
+            label: calc.length > 1 ? `${vShort(vObj)} · ${fuel}` : fuel,
+            color: vObj.kind === 'bike' && calc.length > 1 ? '#0f766e' : (FUEL_COLORS[fuel] || '#176b8b'),
+            dash: vObj.kind === 'bike' && calc.length > 1 ? '5,3' : '',
+            points: pts.map(r => ({
+              d: r.d,
+              val: Number(r.p),
+              title: `${fmtDate(r.d)} · ${vShort(vObj)} (${fuel}): R$ ${lit(r.p)}/L · ${lit(r.l)} L (${money(r.t)})${r.st ? ' · ' + r.st : ''}`
+            }))
+          });
+        }
+      });
+    });
+  }
+
+  const allPts = seriesList.flatMap(s => s.points);
+  if (allPts.length < 2) {
+    wrap.innerHTML = `<p class="muted" style="margin:4px 0">São necessários pelo menos 2 pontos avaliados neste filtro para traçar o gráfico de ${chartMode === 'cons' ? 'consumo' : 'preços'}.</p>`;
+    return;
+  }
+
+  const uniqueDates = [...new Set(allPts.map(p => p.d))].sort();
+  const minValRaw = Math.min(...allPts.map(p => p.val));
+  const maxValRaw = Math.max(...allPts.map(p => p.val));
+  const pad = (maxValRaw - minValRaw) * 0.16 || (chartMode === 'cons' ? 1.5 : 0.25);
+  const minY = Math.max(0, minValRaw - pad);
+  const maxY = maxValRaw + pad;
+  const avgVal = allPts.reduce((s, p) => s + p.val, 0) / allPts.length;
+
+  const W = 680, H = 195;
+  const L = 52, R = 18, T = 16, B = 28;
+  const plotW = W - L - R;
+  const plotH = H - T - B;
+
+  const xForDate = d => {
+    if (uniqueDates.length <= 1) return L + plotW / 2;
+    const idx = uniqueDates.indexOf(d);
+    return L + (idx / (uniqueDates.length - 1)) * plotW;
+  };
+  const yForVal = v => T + plotH - ((v - minY) / (maxY - minY || 1)) * plotH;
+
+  const fmtAxis = v => chartMode === 'cons' ? fmt1(v) : fmt(v);
+  const gridVals = [minValRaw, (minValRaw + maxValRaw) / 2, maxValRaw];
+  const gridSvg = gridVals.map(gv => {
+    const y = yForVal(gv).toFixed(1);
+    return `
+      <line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="#e5edf2" stroke-width="1"/>
+      <text x="${L - 6}" y="${(Number(y) + 4).toFixed(1)}" font-size="10.5" fill="#64748b" text-anchor="end">${fmtAxis(gv)}</text>`;
+  }).join('');
+
+  const avgY = yForVal(avgVal).toFixed(1);
+  const avgLine = `<line x1="${L}" y1="${avgY}" x2="${W - R}" y2="${avgY}" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>`;
+
+  const dateLabelsIdx = uniqueDates.length <= 3
+    ? uniqueDates.map((_, i) => i)
+    : [0, Math.floor((uniqueDates.length - 1) / 2), uniqueDates.length - 1];
+  const xLabelsSvg = [...new Set(dateLabelsIdx)].map(i => {
+    const d = uniqueDates[i];
+    const x = xForDate(d).toFixed(1);
+    const anchor = i === 0 ? 'start' : (i === uniqueDates.length - 1 ? 'end' : 'middle');
+    return `<text x="${x}" y="${H - 7}" font-size="10.5" fill="#64748b" text-anchor="${anchor}">${fmtDate(d).slice(0, 5)}/${d.slice(2, 4)}</text>`;
+  }).join('');
+
+  let polylinesSvg = '';
+  let circlesSvg = '';
+  seriesList.forEach(ser => {
+    if (ser.points.length > 1) {
+      const coords = ser.points.map((p, idx) => {
+        // Desempata múltiplos pontos na mesma data com leve deslocamento horizontal
+        const x = xForDate(p.d);
+        const y = yForVal(p.val);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      polylinesSvg += `<polyline fill="none" stroke="${ser.color}" stroke-width="2.3" ${ser.dash ? `stroke-dasharray="${ser.dash}"` : ''} points="${coords}"/>`;
+    }
+    ser.points.forEach(p => {
+      const pIdx = chartPointsLookup.length;
+      chartPointsLookup.push(p.title);
+      const cx = xForDate(p.d).toFixed(1);
+      const cy = yForVal(p.val).toFixed(1);
+      circlesSvg += `
+        <circle cx="${cx}" cy="${cy}" r="5" fill="${ser.color}" stroke="#ffffff" stroke-width="1.8" style="cursor:pointer" data-cidx="${pIdx}">
+          <title>${esc(p.title)}</title>
+        </circle>`;
+    });
+  });
+
+  const legendHtml = seriesList.map(ser =>
+    `<span><span class="legend-dot" style="background:${ser.color}"></span>${esc(ser.label)}</span>`
+  ).join('') + `<span>· Média exibida: <b>${chartMode === 'cons' ? fmt(avgVal) + ' km/L' : 'R$ ' + lit(avgVal) + '/L'}</b></span>`;
+
+  const latestDetail = chartPointsLookup[chartPointsLookup.length - 1] || '';
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible">
+      ${gridSvg}
+      ${avgLine}
+      ${polylinesSvg}
+      ${circlesSvg}
+      ${xLabelsSvg}
+    </svg>
+    <div class="chart-legend">${legendHtml}</div>
+    <div class="chart-inspect" id="chart-inspect-box">📌 <b>Último ponto:</b> ${esc(latestDetail)} <span class="muted">(toque em qualquer ponto do gráfico)</span></div>
+  `;
+}
+
+$('svg-chart-wrap').addEventListener('click', e => {
+  const c = e.target.closest('[data-cidx]');
+  if (!c) return;
+  const txt = chartPointsLookup[Number(c.dataset.cidx)];
+  if (txt && $('chart-inspect-box')) {
+    $('chart-inspect-box').innerHTML = `📌 <b>Ponto selecionado:</b> ${esc(txt)}`;
+  }
+});
+
+document.querySelectorAll('[data-chart-mode]').forEach(btn => {
+  btn.onclick = () => {
+    chartMode = btn.dataset.chartMode;
+    document.querySelectorAll('[data-chart-mode]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  };
+});
+
+function renderStations(calc, per) {
+  // Agrega postos pelo combustível que efetivamente rodou no trecho (iv.st) + preços médios praticados na compra
+  const map = new Map();
+
+  calc.forEach(({vObj, s}) => {
+    s.it.forEach(iv => {
+      if (!iv.st) return;
+      const key = `${iv.st}|||${iv.f}|||${vObj.id}`;
+      const cur = map.get(key) || {st: iv.st, f: iv.f, vObj, km: 0, l: 0, cost: 0, stretches: 0};
+      cur.km += iv.km;
+      cur.l += iv.l;
+      cur.cost += iv.cost;
+      cur.stretches++;
+      map.set(key, cur);
+    });
+  });
+
+  if (!map.size) {
+    // Verifica se há postos recém-cadastrados que ainda não fecharam trecho
+    const recentStations = calc.flatMap(({s}) => s.inPeriod).filter(r => r.st);
+    $('station-stats').innerHTML = recentStations.length
+      ? `<p class="muted" style="margin:0">${recentStations.length} abastecimento(s) já possuem posto informado. Assim que o próximo abastecimento fechar o trecho, o ranking de km/L por posto aparecerá aqui.</p>`
+      : `<p class="muted" style="margin:0">Preencha o campo opcional <b>Posto / Bandeira</b> ao abastecer para descobrir onde seu combustível rende mais km/L e custa menos por km.</p>`;
+    return;
+  }
+
+  const ranked = [...map.values()]
+    .map(x => ({...x, avg: x.km / x.l, cpk: x.cost / x.km}))
+    .sort((a, b) => a.cpk - b.cpk || b.avg - a.avg);
+
+  $('station-stats').innerHTML = ranked.map((x, idx) => `
+    <div class="st-row">
+      <div>
+        <b>${idx === 0 ? '🏆 ' : ''}${esc(x.st)}</b>
+        <span class="badge route">${vIcon(x.vObj)} ${esc(vShort(x.vObj))} · ${esc(x.f)}</span>
+        <div class="muted">${x.km.toLocaleString('pt-BR')} km avaliados em ${x.stretches} trecho(s)</div>
+      </div>
+      <div style="text-align:right">
+        <b>${fmt(x.avg)} km/L</b>
+        <span class="badge info">${money(x.cpk)}/km</span>
+      </div>
+    </div>
+  `).join('');
+}
+
 function render() {
   syncVehicleSelectors();
   updatePeriodOptions();
+  updateStationSuggestions();
+  updateBackupStatusUI();
+
   const per = $('period').value;
   const activeV = selected === 'all' ? null : getVehicle(selected);
   $('heading').textContent = activeV ? `Meu ${vShort(activeV)}` : 'Visão geral';
@@ -757,11 +1368,35 @@ function render() {
   const totalKm = calc.reduce((s, c) => s + c.s.km, 0);
   const totalEvalCost = calc.reduce((s, c) => s + c.s.evalCost, 0);
 
+  // Soma do ritmo diário de cada veículo ativo no período
+  let totalKmPerDay = 0;
+  let hasPace = false;
+  calc.forEach(({s}) => {
+    if (s.spanDays >= 1 && s.spanKm > 0) {
+      totalKmPerDay += (s.spanKm / s.spanDays);
+      hasPace = true;
+    }
+  });
+  const avgCpk = totalKm > 0 ? (totalEvalCost / totalKm) : null;
+
   $('spent').textContent = money(totalSpent);
   $('liters').textContent = lit(totalLiters) + ' L';
   $('count').textContent = totalCount;
   $('km').textContent = totalKm.toLocaleString('pt-BR') + ' km';
-  $('cpk').textContent = totalKm > 0 ? money(totalEvalCost / totalKm) + '/km' : '—';
+  $('cpk').textContent = avgCpk !== null ? money(avgCpk) + '/km' : '—';
+
+  if (hasPace) {
+    $('pace').textContent = fmt1(totalKmPerDay) + ' km/dia';
+    const monthlyProj = avgCpk !== null ? totalKmPerDay * 30.44 * avgCpk : 0;
+    $('pace-sub').textContent = monthlyProj > 0 ? `~${money(monthlyProj)}/mês` : `~${Math.round(totalKmPerDay * 30.44)} km/mês`;
+  } else {
+    $('pace').textContent = '—';
+    $('pace-sub').textContent = 'aguardando + datas';
+  }
+
+  renderAutonomy(calc);
+  renderChart(calc, per);
+  renderStations(calc, per);
 
   $('stats').innerHTML = calc.map(({vObj, s}) => {
     const fuelHtml = Object.entries(s.by)
@@ -770,11 +1405,20 @@ function render() {
         <p style="margin:8px 0">
           <b>${esc(f)}: ${fmt(x.avg)} km/L</b>
           <span class="badge info">${money(x.cpk)}/km</span>
-          <span class="badge ${x.allExact ? '' : 'est'}">${x.allExact ? 'Média exata' : 'Estimado'}</span><br>
+          <span class="badge ${x.allExact ? '' : 'est'}">${x.allExact ? 'Média exata' : 'Estimado'}</span>
+          ${x.cyclesClosed > 0 ? `<span class="badge cycle">${x.cyclesClosed} ciclo(s) fechado(s)</span>` : ''}<br>
           <span class="muted">${x.km.toLocaleString('pt-BR')} km · ${lit(x.l)} L consumidos${x.mixed ? ' · inclui troca de combustível' : ''}</span>
         </p>`).join('');
 
-    // Comparador Flex Real (usa médias históricas do veículo caso haja Gasolina e Etanol)
+    const routeEntries = Object.entries(s.byRoute);
+    const routeHtml = routeEntries.length ? `
+      <div style="margin-top:8px;padding-top:7px;border-top:1px dashed #e2e8f0;font-size:12px">
+        <b>Por perfil de uso:</b>
+        ${routeEntries.map(([rt, rx]) =>
+          `<span class="badge route">${ROUTE_LABELS[rt]}: <b>${fmt(rx.avg)} km/L</b> (${money(rx.cpk)}/km · ${rx.km} km)</span>`
+        ).join(' ')}
+      </div>` : '';
+
     const gasAll = s.byAllTime.Gasolina;
     const etaAll = s.byAllTime.Etanol;
     let flexHtml = '';
@@ -815,6 +1459,7 @@ function render() {
         <b>${vIcon(vObj)} ${esc(vObj.name)}</b>
         <div class="muted">Último odômetro: ${s.a.at(-1)?.odo?.toLocaleString('pt-BR') || '—'} km · ${s.km.toLocaleString('pt-BR')} km avaliados${per !== 'all' ? ' no mês' : ''}</div>
         ${fuelHtml || '<p class="muted" style="margin:6px 0 0">Sem intervalos completos neste período.</p>'}
+        ${routeHtml}
         ${flexHtml}
       </div>`;
   }).join('');
@@ -827,16 +1472,19 @@ function render() {
 
   $('recent').innerHTML = filteredRecent.map(x => {
     const vObj = getVehicle(x.v);
+    const metaTags = [
+      x.st ? `🏪 ${esc(x.st)}` : '',
+      x.rt && ROUTE_LABELS[x.rt] ? ROUTE_LABELS[x.rt] : ''
+    ].filter(Boolean).join(' · ');
     return `
       <div class="entry">
         <b>${vIcon(vObj)} ${esc(vShort(vObj))} · ${esc(x.f)}</b>
-        <div class="muted">${esc(fmtDate(x.d))} · ${Number(x.odo).toLocaleString('pt-BR')} km · ${lit(x.l)} L (${money(x.p)}/L) · <b>${money(x.t)}</b></div>
+        <div class="muted">${esc(fmtDate(x.d))} · ${Number(x.odo).toLocaleString('pt-BR')} km · ${lit(x.l)} L (${money(x.p)}/L) · <b>${money(x.t)}</b>${metaTags ? ' · ' + metaTags : ''}</div>
         ${x.n ? `<div class="note">${esc(x.n)}</div>` : ''}
       </div>`;
   }).join('') || '<p class="muted" style="margin:0">Nenhum abastecimento registrado neste filtro.</p>';
 }
 
-// Atualização instantânea do simulador Flex sem perder foco do input
 $('stats').addEventListener('input', e => {
   const box = e.target.closest('[data-flex-v]');
   if (!box) return;
@@ -854,9 +1502,9 @@ $('stats').addEventListener('input', e => {
 
 function history() {
   const fVal = $('filter').value;
+  const rVal = $('route-filter').value;
   const q = ($('search').value || '').trim().toLowerCase();
 
-  // Mapa de intervalos por registro para todos os veículos necessários
   const intervalMaps = new Map();
   const targetVIds = fVal === 'all' ? vehicles.map(v => v.id) : [fVal];
   targetVIds.forEach(vId => {
@@ -864,9 +1512,10 @@ function history() {
   });
 
   const a = ordered(fVal).reverse().filter(x => {
+    if (rVal !== 'all' && (x.rt || '') !== rVal) return false;
     if (!q) return true;
     const vObj = getVehicle(x.v);
-    const hay = `${fmtDate(x.d)} ${x.d} ${x.f} ${x.n || ''} ${vObj.name} ${vShort(vObj)} ${x.odo}`.toLowerCase();
+    const hay = `${fmtDate(x.d)} ${x.d} ${x.f} ${x.st || ''} ${x.rt || ''} ${x.n || ''} ${vObj.name} ${vShort(vObj)} ${x.odo}`.toLowerCase();
     return hay.includes(q);
   });
 
@@ -880,33 +1529,49 @@ function history() {
         <span>· <b>${fmt(iv.avg)} km/L</b></span>
         <span>· <b>${money(iv.cpk)}/km</b></span>
         <span class="badge ${iv.exact ? '' : 'est'}" style="margin-left:0">${iv.exact ? 'Exato' : 'Estimado'}</span>
+        ${iv.rt && ROUTE_LABELS[iv.rt] ? `<span class="badge route" style="margin-left:0">${ROUTE_LABELS[iv.rt]}</span>` : ''}
         <span class="muted">(${esc(iv.modeLabel)})</span>
+      </div>` : '';
+
+    const cycleHtml = (iv && iv.cycleSummary) ? `
+      <div class="cycle-bar">
+        🔄 <b>Ciclo fechado (${iv.cycleSummary.steps} abastecimentos · ${fmtDate(iv.cycleSummary.fromDate)} a ${fmtDate(iv.cycleSummary.toDate)}):</b>
+        <b>${iv.cycleSummary.km.toLocaleString('pt-BR')} km</b> com <b>${lit(iv.cycleSummary.l)} L</b> =
+        <b>${fmt(iv.cycleSummary.avg)} km/L</b> (${money(iv.cycleSummary.cpk)}/km)
+        ${iv.cycleSummary.singleFuel ? '<span class="badge cycle">100% Exato</span>' : '<span class="badge est">Combustível misto</span>'}
       </div>` : '';
 
     return `
       <div class="entry">
         <b>${vIcon(vObj)} ${esc(vShort(vObj))} · ${esc(x.f)}</b>
+        ${x.st ? `<span class="badge route">🏪 ${esc(x.st)}</span>` : ''}
         <div class="muted">${esc(fmtDate(x.d))} · ${Number(x.odo).toLocaleString('pt-BR')} km</div>
         <div>${lit(x.l)} L · ${money(x.p)}/L · <b>${money(x.t)}</b></div>
         <div class="muted">${esc(ptText)} · ${x.full ? 'Tanque cheio' : 'Abastecimento parcial'}</div>
         ${stretchHtml}
+        ${cycleHtml}
         ${x.n ? `<div class="note">${esc(x.n)}</div>` : ''}
         <div class="actions">
           <button type="button" data-edit="${esc(x.id)}">Editar</button>
           <button type="button" class="danger" data-del="${esc(x.id)}">Excluir</button>
         </div>
       </div>`;
-  }).join('') || '<p class="muted" style="margin:0">Sem registros para exibir.</p>';
+  }).join('') || '<p class="muted" style="margin:0">Sem registros para exibir neste filtro.</p>';
 }
 
 function renderVehiclesList() {
   $('vehicles-list').innerHTML = vehicles.map(v => {
     const count = data.filter(x => x.v === v.id).length;
     const isBuiltIn = (v.id === 'car' || v.id === 'bike');
+    const cap = getEffectiveTankCap(v);
     return `
       <div class="entry">
         <b>${vIcon(v)} ${esc(v.name)}</b>
-        <div class="muted">Apelido: ${esc(vShort(v))} · Combustíveis: ${esc(v.fuels || 'Não informado')} · <b>${Number(v.maxPoints) || 8} ponto(s) após a reserva</b> · ${count} abastecimento(s)</div>
+        <div class="muted">
+          Apelido: ${esc(vShort(v))} · Combustíveis: ${esc(v.fuels || 'Não informado')} ·
+          <b>${Number(v.maxPoints) || 8} pts pós-reserva</b>${cap ? ` · Tanque: <b>${String(cap).replace('.', ',')} L</b>` : ''} ·
+          ${count} abastecimento(s)
+        </div>
         <div class="actions">
           <button type="button" class="small" data-vedit="${esc(v.id)}">Editar</button>
           ${!isBuiltIn ? `<button type="button" class="small danger" data-vdel="${esc(v.id)}">Excluir</button>` : ''}
@@ -926,6 +1591,7 @@ function resetVehicleForm() {
   $('vehicleform').reset();
   $('vid').value = '';
   $('vpoints').value = '8';
+  $('vtank').value = '';
   $('vformtitle').textContent = 'Cadastrar veículo';
 }
 
@@ -938,13 +1604,15 @@ $('vehicleform').onsubmit = e => {
   const kind = $('vtype').value === 'bike' ? 'bike' : 'car';
   const fuels = $('vfuels').value.trim() || (kind === 'bike' ? 'Gasolina' : 'Gasolina e etanol');
   const maxPoints = Math.max(1, Math.min(30, parseInt($('vpoints').value, 10) || 8));
+  const tankRaw = parseFloat($('vtank').value);
+  const tankCap = (Number.isFinite(tankRaw) && tankRaw >= 2) ? +tankRaw.toFixed(1) : null;
   if (!name) return;
 
   const shortWords = name.split(/\s+/).slice(0, 2).join(' ');
 
   if (idEdit) {
     vehicles = vehicles.map(v => v.id === idEdit
-      ? {...v, name, short: v.preset ? v.short : shortWords, kind, fuels, maxPoints}
+      ? {...v, name, short: v.preset ? v.short : shortWords, kind, fuels, maxPoints, tankCap}
       : v
     );
   } else {
@@ -957,12 +1625,13 @@ $('vehicleform').onsubmit = e => {
       kind,
       fuels,
       maxPoints,
+      tankCap,
       preset: null
     });
     selected = uniqueId;
   }
 
-  save();
+  save(true);
   resetVehicleForm();
   syncVehicleSelectors();
   renderVehiclesList();
@@ -979,6 +1648,8 @@ function editVehicle(id) {
   $('vtype').value = v.kind || 'car';
   $('vfuels').value = v.fuels || '';
   $('vpoints').value = Number(v.maxPoints) || 8;
+  const cap = getEffectiveTankCap(v);
+  $('vtank').value = cap ? cap : '';
   $('vname').focus();
 }
 
@@ -995,7 +1666,7 @@ function deleteVehicle(id) {
   vehicles = vehicles.filter(v => v.id !== id);
   data = data.filter(x => x.v !== id);
   if (selected === id) selected = 'all';
-  save();
+  save(true);
   syncVehicleSelectors();
   renderVehiclesList();
   render();
@@ -1009,18 +1680,72 @@ $('list').addEventListener('click', e => {
   if (delBtn) deleteEntry(delBtn.dataset.del);
 });
 
+function setRouteUI(val) {
+  $('route').value = val || '';
+  document.querySelectorAll('#route-buttons [data-route]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.route === (val || ''));
+  });
+}
+
+$('route-buttons').addEventListener('click', e => {
+  const btn = e.target.closest('[data-route]');
+  if (!btn) return;
+  setRouteUI(btn.dataset.route);
+});
+
+// Sugestão inteligente do último preço pago e último odômetro
+function refreshFormSmartHints(allowAutoFillPrice = false) {
+  const vId = $('vehicle').value;
+  const fuel = $('fuel').value;
+  const allV = ordered(vId);
+  const lastAny = allV.at(-1);
+
+  $('odo-hint').innerHTML = lastAny
+    ? `<span>Último: <b>${Number(lastAny.odo).toLocaleString('pt-BR')} km</b> (${fmtDate(lastAny.d)})</span>`
+    : '<span class="muted">Primeiro registro deste veículo</span>';
+
+  const lastFuel = [...allV].reverse().find(x => x.f === fuel && Number(x.p) > 0);
+  if (lastFuel) {
+    if (allowAutoFillPrice && !$('eid').value && ($('price').value === '' || priceAutoFilled)) {
+      $('price').value = Number(lastFuel.p).toFixed(3);
+      priceAutoFilled = true;
+      recalcFromPair('price');
+    }
+    $('price-hint').innerHTML = `
+      <span>Último ${esc(fuel.toLowerCase())}: <b>R$ ${lit(lastFuel.p)}/L</b> (${fmtDate(lastFuel.d)})</span>
+      <button type="button" class="link-btn" id="apply-last-price">Usar</button>`;
+    const applyBtn = $('apply-last-price');
+    if (applyBtn) {
+      applyBtn.onclick = () => {
+        $('price').value = Number(lastFuel.p).toFixed(3);
+        priceAutoFilled = false;
+        recalcFromPair('price');
+      };
+    }
+  } else {
+    if (allowAutoFillPrice && !$('eid').value && priceAutoFilled) {
+      $('price').value = '';
+      priceAutoFilled = false;
+    }
+    $('price-hint').innerHTML = `<span class="muted">Sem histórico anterior de ${esc(fuel.toLowerCase())}</span>`;
+  }
+}
+
 function page(p) {
   ['dash', 'hist', 'form', 'vehicles', 'backup'].forEach(x => $(x).classList.toggle('hidden', x !== p));
   document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === p));
   if (p === 'dash') render();
   if (p === 'hist') history();
   if (p === 'vehicles') renderVehiclesList();
+  if (p === 'backup') updateBackupStatusUI();
   if (p === 'form' && !$('eid').value) {
     syncVehicleSelectors();
+    updateStationSuggestions();
     if (selected !== 'all' && vehicles.some(v => v.id === selected)) {
       $('vehicle').value = selected;
     }
     updateGaugeHelp();
+    refreshFormSmartHints(true);
   }
 }
 
@@ -1033,6 +1758,7 @@ window.choose = v => {
 };
 $('period').onchange = render;
 $('filter').onchange = history;
+$('route-filter').onchange = history;
 $('search').oninput = history;
 
 function updateGaugeHelp() {
@@ -1065,25 +1791,48 @@ function updateGaugeHelp() {
   }
   syncGauges();
 }
-$('vehicle').onchange = updateGaugeHelp;
 
-// Cálculo automático inteligente entre Litros, Preço/L e Total
+$('vehicle').onchange = () => {
+  updateGaugeHelp();
+  refreshFormSmartHints(true);
+};
+$('fuel').onchange = () => refreshFormSmartHints(true);
+
+function recalcFromPair(changedId) {
+  editedFields = [changedId, ...editedFields.filter(f => f !== changedId)].slice(0, 2);
+  const q = parseFloat($('qty').value);
+  const p = parseFloat($('price').value);
+  const t = parseFloat($('total').value);
+
+  // Se o preço foi pré-preenchido e o usuário informou o Total (ou clicou num atalho R$), calcula Litros direto
+  if (changedId === 'total' && p > 0 && t > 0 && !editedFields.includes('qty')) {
+    $('qty').value = (t / p).toFixed(3);
+    editedFields = ['total', 'price'];
+    return;
+  }
+  if (editedFields.length < 2) return;
+
+  if (editedFields.includes('price') && editedFields.includes('total') && p > 0 && t > 0) {
+    $('qty').value = (t / p).toFixed(3);
+  } else if (editedFields.includes('qty') && editedFields.includes('price') && q > 0 && p > 0) {
+    $('total').value = (q * p).toFixed(2);
+  } else if (editedFields.includes('qty') && editedFields.includes('total') && q > 0 && t > 0) {
+    $('price').value = (t / q).toFixed(3);
+  }
+}
+
 ['qty', 'price', 'total'].forEach(id => {
   $(id).addEventListener('input', () => {
-    editedFields = [id, ...editedFields.filter(f => f !== id)].slice(0, 2);
-    if (editedFields.length < 2) return;
-    const q = parseFloat($('qty').value);
-    const p = parseFloat($('price').value);
-    const t = parseFloat($('total').value);
-
-    if (editedFields.includes('price') && editedFields.includes('total') && p > 0 && t > 0) {
-      $('qty').value = (t / p).toFixed(3);
-    } else if (editedFields.includes('qty') && editedFields.includes('price') && q > 0 && p > 0) {
-      $('total').value = (q * p).toFixed(2);
-    } else if (editedFields.includes('qty') && editedFields.includes('total') && q > 0 && t > 0) {
-      $('price').value = (t / q).toFixed(3);
-    }
+    if (id === 'price') priceAutoFilled = false;
+    recalcFromPair(id);
   });
+});
+
+$('quick-totals').addEventListener('click', e => {
+  const btn = e.target.closest('[data-qval]');
+  if (!btn) return;
+  $('total').value = Number(btn.dataset.qval).toFixed(2);
+  recalcFromPair('total');
 });
 
 function reset() {
@@ -1091,11 +1840,16 @@ function reset() {
   $('eid').value = '';
   $('date').value = todayISO();
   $('points').value = '';
+  $('station').value = '';
+  setRouteUI('');
   $('formtitle').textContent = 'Novo abastecimento';
   editedFields = [];
+  priceAutoFilled = false;
   syncVehicleSelectors();
+  updateStationSuggestions();
   updateGaugeHelp();
   syncGauges();
+  refreshFormSmartHints(true);
 }
 
 $('entryform').onsubmit = e => {
@@ -1116,7 +1870,6 @@ $('entryform').onsubmit = e => {
     return;
   }
 
-  // Compara apenas com datas estritamente anteriores/posteriores, permitindo múltiplos abastecimentos no mesmo dia
   const prevChrono = others.filter(x => x.d < d).at(-1);
   const nextChrono = others.find(x => x.d > d);
   if (prevChrono && o < prevChrono.odo) {
@@ -1136,12 +1889,14 @@ $('entryform').onsubmit = e => {
     t,
     pt,
     full: $('full').checked,
+    st: $('station').value.trim(),
+    rt: $('route').value,
     n: $('notes').value.trim()
   };
 
   data = id ? data.map(z => z.id === id ? entry : z) : [...data, entry];
   delete flexSimPrices[v];
-  save();
+  save(true);
   reset();
   page('hist');
 };
@@ -1155,7 +1910,7 @@ $('clear').onclick = () => {
 function deleteEntry(id) {
   if (confirm('Excluir este abastecimento permanentemente?')) {
     data = data.filter(x => x.id !== id);
-    save();
+    save(true);
     history();
     render();
   }
@@ -1174,12 +1929,16 @@ function editEntry(id) {
   $('qty').value = Number(x.l).toFixed(3);
   $('price').value = Number(x.p).toFixed(3);
   $('total').value = Number(x.t).toFixed(2);
+  $('station').value = x.st || '';
+  setRouteUI(x.rt || '');
   $('points').value = (x.pt === null || x.pt === undefined) ? '' : x.pt;
   $('full').checked = Boolean(x.full);
   $('notes').value = x.n || '';
   editedFields = [];
+  priceAutoFilled = false;
   updateGaugeHelp();
   syncGauges();
+  refreshFormSmartHints(false);
 }
 
 function download(c, n, t) {
@@ -1191,18 +1950,26 @@ function download(c, n, t) {
   setTimeout(() => URL.revokeObjectURL(u), 1000);
 }
 
-$('export').onclick = () => download(
-  JSON.stringify({app: 'Meu Combustível', version: 6, exportedAt: new Date().toISOString(), vehicles, records: data}, null, 2),
-  'meu-combustivel-backup.json',
-  'application/json'
-);
+function doExportJson() {
+  meta.lastBackupAt = new Date().toISOString();
+  meta.pendingChanges = 0;
+  saveMeta();
+  download(
+    JSON.stringify({app: 'Meu Combustível', version: 7, exportedAt: meta.lastBackupAt, vehicles, records: data}, null, 2),
+    'meu-combustivel-backup.json',
+    'application/json'
+  );
+}
+
+$('export').onclick = doExportJson;
+$('banner-export-btn').onclick = doExportJson;
 
 $('csv').onclick = () => {
   const intervalMaps = new Map();
   vehicles.forEach(v => intervalMaps.set(v.id, computeVehicleIntervals(v.id).byEntryId));
 
   const rows = [
-    ['veiculo_id', 'veiculo_nome', 'data', 'odometro', 'combustivel', 'litros', 'preco_litro', 'valor', 'pontos_antes', 'tanque_cheio', 'km_trecho_anterior', 'km_por_litro_trecho', 'custo_por_km_trecho', 'precisao_trecho', 'observacoes'],
+    ['veiculo_id', 'veiculo_nome', 'data', 'odometro', 'combustivel', 'litros', 'preco_litro', 'valor', 'posto', 'perfil_uso', 'pontos_antes', 'tanque_cheio', 'km_trecho_anterior', 'km_por_litro_trecho', 'custo_por_km_trecho', 'precisao_trecho', 'metodo_calculo', 'observacoes'],
     ...ordered('all').map(x => {
       const vObj = getVehicle(x.v);
       const iv = intervalMaps.get(x.v)?.get(x.id);
@@ -1215,12 +1982,15 @@ $('csv').onclick = () => {
         Number(x.l).toFixed(3),
         Number(x.p).toFixed(3),
         Number(x.t).toFixed(2),
+        x.st || '',
+        x.rt || '',
         x.pt ?? '',
         x.full,
         iv ? iv.km : '',
         iv ? iv.avg.toFixed(2) : '',
         iv ? iv.cpk.toFixed(3) : '',
         iv ? (iv.exact ? 'Exato' : 'Estimado') : '',
+        iv ? iv.modeLabel : '',
         x.n || ''
       ];
     })
@@ -1242,7 +2012,9 @@ $('import').onchange = async e => {
       data = r;
       ensureVehiclesIntegrity();
       Object.keys(flexSimPrices).forEach(k => delete flexSimPrices[k]);
-      save();
+      meta.lastBackupAt = new Date().toISOString();
+      meta.pendingChanges = 0;
+      save(false);
       render();
       history();
       renderVehiclesList();
@@ -1259,7 +2031,8 @@ $('restore').onclick = () => {
     vehicles = defaultVehicles.map(v => ({...v}));
     data = initial.slice();
     Object.keys(flexSimPrices).forEach(k => delete flexSimPrices[k]);
-    save();
+    meta.pendingChanges = 0;
+    save(false);
     render();
     history();
     renderVehiclesList();
@@ -1268,7 +2041,7 @@ $('restore').onclick = () => {
 
 initGauges();
 reset();
-save();
+save(false);
 render();
 renderVehiclesList();
 </script>
