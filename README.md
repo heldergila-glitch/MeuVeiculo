@@ -1,17 +1,27 @@
-# Meu Combustível
+⛽ Meu Combustível
 
-Aplicativo web para registrar abastecimentos do Fiat Palio Fire Way 2015 e Honda Lead 110 2014.
+Aplicativo web progressivo (PWA) leve, gratuito e 100% offline para controle de abastecimentos, cálculo exato de consumo (km/L), custo por quilômetro (R$/km) e comparação real entre Gasolina e Etanol.
 
-## Uso
-- Abra `index.html` no navegador ou publique a pasta no GitHub Pages.
-- Os registros ficam no armazenamento local (`localStorage`) do navegador.
-- Use Backup para exportar JSON ou CSV e para restaurar dados.
+👉 Acesse e use direto no navegador: https://heldergila-glitch.github.io/MeuVeiculo/
 
-## Histórico inicial
-Inclui os registros conhecidos do Palio (24/10, 01/11, 18/11 e 21/11/2026) e da Lead (06/07 a 09/11/2026). Pontos antigos dos marcadores não foram presumidos e aparecem como não informados.
+✨ Principais Recursos
 
-## Observação sobre consumo
-O consumo por intervalo usa a quilometragem entre registros e os litros do abastecimento seguinte, atribuindo o intervalo ao combustível registrado no abastecimento anterior. Trocas podem envolver combustível residual; resultados são estimativas, sobretudo quando o nível do tanque varia.
+Multi-veículos (Carros e Motos): Cadastre quantos veículos quiser, configurando capacidade do tanque, volume (ou faixa) da reserva e quantidade de pontos/traços do marcador de combustível.
 
-## Privacidade e backup
-Não há conta nem sincronização em nuvem. Os dados ficam no navegador/aparelho. Exporte backups regularmente antes de limpar os dados do navegador ou trocar de aparelho.
+3 Estilos Visuais de Marcador: Escolha para cada veículo entre o mostrador Padrão Azul, Digital Âmbar (LCD) ou Analógico Escuro (faixa vermelha + traços brancos).
+
+Consumo Exato mesmo com Abastecimentos Parciais: Fecha ciclos exatos automaticamente tanto entre dois tanques cheios quanto entre múltiplos abastecimentos parciais que retornam ao mesmo ponto do marcador.
+
+Comparador Flex Real: Calcula o percentual real de rendimento do Etanol frente à Gasolina no motor do seu veículo e simula na hora qual combustível compensa mais na bomba.
+
+Ranking por Posto e Perfil de Uso: Descubra em qual posto o combustível rende mais e separe suas médias entre uso Urbano, Estrada e Misto.
+
+Gráficos e Autonomia Estimada: Curvas interativas de evolução de consumo (km/L) e preço (R$/L), além da previsão de quilometragem até a próxima reserva.
+
+Instalável no Celular (PWA): Adicione à tela inicial no Android ou iPhone para abrir em tela cheia no posto, mesmo sem sinal de internet.
+
+🔒 Privacidade e Backup
+
+Zero nuvem / Zero cadastro: Nenhum dado sai do seu aparelho. Todos os registros ficam gravados exclusivamente no armazenamento local (localStorage) do seu próprio navegador.
+
+Portabilidade total: Na aba Backup, você pode exportar e importar todos os dados em formato .json (para guardar cópia de segurança ou transferir de celular) ou exportar planilhas .csv compatíveis com o Excel.
