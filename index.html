@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173247">
+<meta name="description" content="Controle de abastecimentos, consumo exato por ciclos, custo por km e comparador Flex real — 100% offline e privado.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Combustível">
-<title>Meu Combustível v3.3</title>
+<title>Meu Combustível</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#17212b;background:#f2f5f7}
 *{box-sizing:border-box}
@@ -20,6 +21,7 @@ h2{font-size:17px;margin:0 0 11px}
 h3{font-size:15px;margin:0 0 8px}
 .muted{font-size:12px;color:#697985}
 button{padding:10px 13px;border:1px solid #cbd6dd;border-radius:9px;background:white;color:#17212b;font-weight:650;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+button:disabled{opacity:.5;cursor:not-allowed}
 button.active,.primary{background:#176b8b;color:white;border-color:#176b8b}
 button.active .muted{color:#d8eef7}
 button.danger{color:#b42318;border-color:#fecdca}
@@ -46,6 +48,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .badge.route{background:#f1f5f9;color:#334155}
 .note{margin-top:5px;font-size:13px;color:#344054;background:#f8fafc;padding:6px 9px;border-radius:6px;border-left:3px solid #cbd6dd}
 .warn-box{margin-top:8px;font-size:12px;color:#7a2e0e;background:#fff6ed;padding:8px 10px;border-radius:8px;border:1px solid #fed7aa}
+.welcome-box{background:linear-gradient(135deg,#f0f8fb 0%,#ffffff 100%);border:2px solid #9cc7d8;border-radius:14px;padding:18px;margin-bottom:12px}
 .backup-alert{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff8eb;border:1px solid #f5d08a;color:#78350f;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:13px}
 .stretch-bar{margin-top:6px;font-size:12px;color:#1e293b;background:#f1f6f9;padding:6px 9px;border-radius:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cycle-bar{margin-top:5px;font-size:12px;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;padding:6px 9px;border-radius:7px}
@@ -65,7 +68,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .st-row:last-child{border:0}
 .hidden{display:none!important}
 
-/* Seletor Visual LCD Palio (Âmbar) */
+/* Seletor Visual Digital Âmbar (LCD) */
 .lcd-box{background:#df854f;border:2px solid #9c5227;border-radius:12px;padding:12px;margin-top:10px;color:#2c180c}
 .lcd-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:8px;gap:8px}
 .lcd-bars{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding-bottom:4px}
@@ -76,10 +79,10 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .lcd-seg.res.lit{border-style:solid;background:#591c0b;color:#ffd5b8}
 .lcd-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:5px;opacity:.9}
 
-/* Seletor Visual Analógico Lead 110 */
+/* Seletor Visual Analógico Escuro (Fundo Escuro + Reserva Vermelha + Traços Brancos) */
 .lead-box{background:#23272b;border:2px solid #454d55;border-radius:12px;padding:12px;margin-top:10px;color:#f1f5f9}
 .lead-bars{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding-bottom:4px}
-.lead-seg{flex:1;min-width:28px;border:2px solid rgba(255,255,255,0.35);border-radius:4px;background:rgba(255,255,255,0.08);color:#e2e8f0;font-size:11px;font-weight:750;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s,border-color .1s}
+.lead-seg{flex:1;min-width:26px;border:2px solid rgba(255,255,255,0.35);border-radius:4px;background:rgba(255,255,255,0.08);color:#e2e8f0;font-size:11px;font-weight:750;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s,border-color .1s}
 .lead-seg:hover{transform:translateY(-2px)}
 .lead-seg.major{border-width:3px;border-color:rgba(255,255,255,0.65)}
 .lead-seg.lit{background:#ffffff;color:#17212b;border-color:#ffffff}
@@ -87,7 +90,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 .lead-seg.res.lit{background:#d9483b;color:#ffffff;border-color:#ff6b5e}
 .lead-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:6px;color:#cbd5e1}
 
-/* Seletor Visual Genérico */
+/* Seletor Visual Padrão Azul */
 .custom-gauge-box{background:#eef4f8;border:2px solid #b8cbd6;border-radius:12px;padding:12px;margin-top:10px;color:#17212b}
 .custom-bars{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;padding-bottom:4px}
 .custom-seg{flex:1;min-width:24px;border:2px solid #476072;border-radius:4px;background:white;color:#17212b;font-size:10px;font-weight:750;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s,background .1s}
@@ -101,7 +104,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row{grid-template-columns:1fr}
   .lcd-seg{min-width:18px;font-size:9px}
-  .lead-seg{min-width:24px;font-size:10px}
+  .lead-seg{min-width:22px;font-size:10px}
 }
 </style>
 </head>
@@ -110,9 +113,12 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
   <header>
     <div>
       <h1>⛽ Meu Combustível</h1>
-      <div id="header-vehicles" style="font-size:13px;opacity:.88;margin-top:3px">Fiat Palio Fire Way 2015 · Honda Lead 110 2014</div>
+      <div id="header-vehicles" style="font-size:13px;opacity:.88;margin-top:3px">Controle de abastecimentos e consumo real</div>
     </div>
-    <div style="font-size:12px;opacity:.85">v3.3 · Offline</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button type="button" id="install-btn" class="small hidden" style="background:#ffffff;color:#173247;border:0">📲 Instalar App</button>
+      <span id="offline-pill" style="font-size:12px;opacity:.88">v4.0 · Offline</span>
+    </div>
   </header>
 
   <div id="backup-banner" class="backup-alert hidden">
@@ -125,10 +131,23 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
   <nav>
     <button class="active" data-page="dash">Painel</button>
     <button data-page="hist">Histórico</button>
-    <button data-page="form">＋ Abastecer</button>
+    <button data-page="form" id="nav-form-btn">＋ Abastecer</button>
     <button data-page="vehicles">🚗 Veículos</button>
     <button data-page="backup">Backup</button>
   </nav>
+
+  <!-- Boas-vindas para novos usuários (quando não há veículos cadastrados) -->
+  <div id="onboarding-box" class="welcome-box hidden">
+    <h2 style="margin:0 0 6px;color:#173247">👋 Bem-vindo ao Meu Combustível!</h2>
+    <p style="margin:0 0 12px;font-size:14px;color:#334155;line-height:1.45">
+      Seus dados ficam salvos <b>apenas neste aparelho</b> (sem conta, sem nuvem e 100% privado). Para começar, cadastre seu carro ou moto abaixo, importe um backup existente ou carregue um exemplo interativo para explorar os gráficos.
+    </p>
+    <div class="actions" style="margin:0">
+      <button type="button" class="primary" id="onb-new-vehicle">🚗 Cadastrar meu primeiro veículo</button>
+      <button type="button" id="onb-import-btn">📂 Importar backup (.json)</button>
+      <button type="button" id="onb-demo-btn">🧪 Ver dados de demonstração</button>
+    </div>
+  </div>
 
   <section id="dash">
     <div class="row" style="margin-bottom:10px;align-items:center">
@@ -177,7 +196,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
     </div>
 
     <p class="muted">
-      <b>Motor de precisão v3:</b> Fecha automaticamente ciclos exatos acumulados mesmo quando há vários abastecimentos parciais entre dois tanques cheios ou entre dois registros no mesmo ponto do marcador. Nos trechos abertos com pontos diferentes, utiliza a capacidade do tanque para calibrar a estimativa.
+      <b>Motor de precisão v4:</b> Fecha automaticamente ciclos exatos acumulados mesmo quando há vários abastecimentos parciais entre dois tanques cheios ou entre dois registros no mesmo ponto do marcador. Nos trechos abertos com pontos diferentes, utiliza a capacidade do tanque e da reserva para calibrar a estimativa.
     </p>
   </section>
 
@@ -203,7 +222,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
     <form class="card" id="entryform">
       <input type="hidden" id="eid">
       <label for="vehicle">Veículo</label>
-      <select id="vehicle"></select>
+      <select id="vehicle" required></select>
 
       <div class="row">
         <div><label for="date">Data</label><input id="date" type="date" required></div>
@@ -267,7 +286,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
         <b>Nível no painel ANTES de abastecer</b>
         <div class="muted" id="gaugehelp"></div>
 
-        <!-- Visor Digital Palio (0 a 14) -->
+        <!-- Visor Digital Âmbar (dinâmico para N pontos) -->
         <div id="palio-lcd" class="lcd-box hidden">
           <div class="lcd-title">
             <span id="palio-lcd-status">Toque no marcador para indicar o nível: Não informado</span>
@@ -276,12 +295,12 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
           <div class="lcd-bars" id="palio-bars"></div>
           <div class="lcd-labels">
             <span>Reserva (0)</span>
-            <span>1/2 (6–7)</span>
-            <span>Cheio F (14)</span>
+            <span id="palio-mid-label">1/2</span>
+            <span id="palio-max-label">Cheio F</span>
           </div>
         </div>
 
-        <!-- Mostrador Analógico Lead 110 (Reserva vermelha = 0, Traços 1 a 8) -->
+        <!-- Mostrador Analógico Escuro (dinâmico para N pontos) -->
         <div id="lead-gauge" class="lead-box hidden">
           <div class="lcd-title">
             <span id="lead-gauge-status">Toque no marcador para indicar a posição do ponteiro: Não informado</span>
@@ -291,11 +310,11 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
           <div class="lead-labels">
             <span style="color:#ff897d">Reserva Vermelha (0)</span>
             <span>Meio</span>
-            <span>Cheio F</span>
+            <span id="lead-max-label">Cheio F</span>
           </div>
         </div>
 
-        <!-- Seletor Visual Genérico para Veículos Cadastrados -->
+        <!-- Seletor Visual Padrão Azul (dinâmico para N pontos) -->
         <div id="custom-gauge" class="custom-gauge-box hidden">
           <div class="lcd-title">
             <span id="custom-gauge-status">Toque para informar pontos após a reserva: Não informado</span>
@@ -339,7 +358,7 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
         <div class="row">
           <div>
             <label for="vname">Nome do veículo *</label>
-            <input id="vname" placeholder="Ex.: Gol G6 1.0 ou CB 300F" required>
+            <input id="vname" placeholder="Ex.: Fiat Palio 1.0, Onix, Honda Biz 125..." required>
           </div>
           <div>
             <label for="vtype">Tipo</label>
@@ -356,36 +375,48 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
             <input id="vfuels" placeholder="Ex.: Gasolina e etanol">
           </div>
           <div>
-            <label for="vpoints">Pontos no marcador após a reserva *</label>
-            <input id="vpoints" type="number" inputmode="numeric" min="1" max="30" step="1" value="8" required>
+            <label for="vgauge">Estilo visual do marcador no painel</label>
+            <select id="vgauge">
+              <option value="">Padrão Azul (barras modernas)</option>
+              <option value="palio">Digital Âmbar (visor LCD estilo Fiat)</option>
+              <option value="lead">Analógico Escuro (faixa vermelha + traços brancos)</option>
+            </select>
           </div>
         </div>
 
         <div class="row">
           <div>
+            <label for="vpoints">Pontos/traços no marcador após a reserva *</label>
+            <input id="vpoints" type="number" inputmode="numeric" min="1" max="30" step="1" value="8" required>
+          </div>
+          <div>
             <label for="vtank">Capacidade total do tanque em litros (opcional)</label>
             <input id="vtank" type="number" inputmode="decimal" min="2" max="200" step="0.1" placeholder="Ex.: 48 ou 6,5">
           </div>
-          <div>
-            <label for="vres">Reserva do tanque em litros (média ou valor único)</label>
-            <input id="vres" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 6,5 (Palio) ou 1,8 (Lead)">
-          </div>
         </div>
+
         <div class="row">
           <div>
-            <label for="vresmin">Faixa da reserva — mínimo (L, opcional)</label>
-            <input id="vresmin" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 5,5">
+            <label for="vres">Reserva do tanque em litros (média ou valor único)</label>
+            <input id="vres" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 6,5 ou 1,8">
           </div>
-          <div>
-            <label for="vresmax">Faixa da reserva — máximo (L, opcional)</label>
-            <input id="vresmax" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 7,5">
+          <div class="row" style="gap:7px">
+            <div>
+              <label for="vresmin">Reserva mín. (L, opc.)</label>
+              <input id="vresmin" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 5,5">
+            </div>
+            <div>
+              <label for="vresmax">Reserva máx. (L, opc.)</label>
+              <input id="vresmax" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="Ex.: 7,5">
+            </div>
           </div>
         </div>
+
         <div class="note" style="margin-top:8px" id="vform-preview">
           <b>Prévia da escala:</b> Reserva (0 pts) = <b>não informada</b> · Pontos pós-reserva: <b>8</b>
         </div>
         <div class="muted" style="margin-top:4px" id="vform-res-help">
-          Informe quantos litros ficam na reserva quando o marcador chega a <b>0</b> (ex.: <b>1,8 L</b> na Lead 110 ou faixa de <b>5,5</b> a <b>7,5 L</b> no Palio — se só preencher mínimo e máximo, a média é calculada automaticamente).
+          Informe quantos litros ficam na reserva quando o marcador chega a <b>0</b> (ou preencha mínimo e máximo da reserva conforme o manual do proprietário para calcular a média automaticamente).
         </div>
 
         <div class="actions">
@@ -403,8 +434,10 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
 
   <section id="backup" class="hidden">
     <div class="card">
-      <h2>Backup e Proteção de Dados</h2>
-      <p class="muted">Os dados ficam salvos localmente neste navegador. Exporte cópias de segurança regularmente para não perder seu histórico.</p>
+      <h2>Backup e Privacidade</h2>
+      <p class="muted">
+        Este aplicativo não usa servidor externo: seus veículos e abastecimentos ficam gravados exclusivamente no armazenamento local (<code>localStorage</code>) deste navegador. Exporte um arquivo JSON regularmente para guardar ou transferir seus dados para outro celular.
+      </p>
       <div id="backup-status-box" class="note" style="margin:10px 0 14px"></div>
       <div class="actions">
         <button class="primary" id="export">Exportar JSON completo</button>
@@ -413,11 +446,14 @@ label{display:block;font-size:12px;color:#60717e;margin:9px 0 5px}
       <label for="import">Importar backup (.json)</label>
       <input type="file" id="import" accept=".json">
       <hr style="border:0;border-top:1px solid #e5eaee;margin:16px 0">
-      <button class="danger" id="restore">Restaurar histórico inicial de fábrica</button>
+      <div class="actions" style="margin:0">
+        <button type="button" id="load-demo">🧪 Carregar exemplo de demonstração</button>
+        <button type="button" class="danger" id="wipe-all">🗑️ Apagar todos os dados deste aparelho</button>
+      </div>
     </div>
   </section>
 
-  <footer id="notice" class="muted">Armazenamento local ativo.</footer>
+  <footer id="notice" class="muted">Armazenamento local ativo · Seus dados ficam apenas neste dispositivo.</footer>
 </main>
 
 <script>
@@ -427,59 +463,74 @@ const META_KEY = 'meu_combustivel_meta_v1';
 const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const ROUTE_LABELS = {urbano: '🏙️ Urbano', estrada: '🛣️ Estrada', misto: '🔀 Misto'};
 const FUEL_COLORS = {Gasolina: '#176b8b', Etanol: '#15803d', Outro: '#6d28d9'};
+const GAUGE_NAMES = {'': 'Padrão Azul', palio: 'Digital Âmbar', lead: 'Analógico Escuro'};
 
-const defaultVehicles = [
-  {id:'car', name:'Fiat Palio Fire Way 2015', short:'Palio 2015', kind:'car', fuels:'Gasolina e etanol', maxPoints:14, tankCap:48, reserveLit:6.5, reserveMin:5.5, reserveMax:7.5, preset:'palio'},
-  {id:'bike', name:'Honda Lead 110 2014', short:'Lead 110', kind:'bike', fuels:'Gasolina', maxPoints:8, tankCap:6.5, reserveLit:1.8, reserveMin:1.8, reserveMax:1.8, preset:'lead'}
+// Dados fictícios opcionais apenas para quem clicar em "Ver dados de demonstração"
+const demoVehicles = [
+  {id:'demo-car', name:'Hatch 1.0 Flex (Exemplo)', short:'Hatch Flex', kind:'car', fuels:'Gasolina e etanol', maxPoints:12, tankCap:47, reserveLit:6.5, reserveMin:5.5, reserveMax:7.5, preset:'palio'},
+  {id:'demo-bike', name:'Scooter 125 (Exemplo)', short:'Scooter 125', kind:'bike', fuels:'Gasolina', maxPoints:8, tankCap:6.5, reserveLit:1.8, reserveMin:null, reserveMax:null, preset:'lead'}
 ];
 
-const initial = [
-  {id:'c1',v:'car',d:'2026-10-24',odo:185386,f:'Gasolina',l:7.520,p:+(50/7.520).toFixed(3),t:50,pt:null,full:false,st:'',rt:'',n:'Referência inicial'},
-  {id:'c2',v:'car',d:'2026-11-01',odo:185537,f:'Gasolina',l:+(50/6.59).toFixed(3),p:6.59,t:50,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'c3',v:'car',d:'2026-11-18',odo:185724,f:'Etanol',l:+(50/4.91).toFixed(3),p:4.91,t:50,pt:null,full:false,st:'',rt:'',n:'Troca para etanol'},
-  {id:'c4',v:'car',d:'2026-11-21',odo:185818,f:'Gasolina',l:+(50/6.59).toFixed(3),p:6.59,t:50,pt:null,full:false,st:'',rt:'',n:'Troca para gasolina'},
-  {id:'m1',v:'bike',d:'2026-07-06',odo:48776,f:'Gasolina',l:5.49,p:+(36.73/5.49).toFixed(3),t:36.73,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'m2',v:'bike',d:'2026-07-24',odo:48981,f:'Gasolina',l:6.057,p:+(41.13/6.057).toFixed(3),t:41.13,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'m3',v:'bike',d:'2026-08-18',odo:49174,f:'Gasolina',l:6.190,p:+(41.41/6.190).toFixed(3),t:41.41,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'m4',v:'bike',d:'2026-09-04',odo:49362,f:'Gasolina',l:5.400,p:+(35.59/5.400).toFixed(3),t:35.59,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'m5',v:'bike',d:'2026-09-21',odo:49558,f:'Gasolina',l:5.690,p:+(37.50/5.690).toFixed(3),t:37.50,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'m6',v:'bike',d:'2026-10-01',odo:49788,f:'Gasolina',l:6.480,p:+(43.09/6.480).toFixed(3),t:43.09,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'m7',v:'bike',d:'2026-10-15',odo:49997,f:'Gasolina',l:5.972,p:+(39.71/5.972).toFixed(3),t:39.71,pt:null,full:false,st:'',rt:'',n:''},
-  {id:'m8',v:'bike',d:'2026-11-09',odo:50267,f:'Gasolina',l:+(5.257+15/6.59).toFixed(3),p:+((34.67+15)/(5.257+15/6.59)).toFixed(3),t:49.67,pt:null,full:false,st:'',rt:'',n:'R$ 34,67 + R$ 15,00 a R$ 6,59/L'}
+const demoRecords = [
+  {id:'d1',v:'demo-car',d:'2026-10-05',odo:42100,f:'Gasolina',l:38.200,p:6.190,t:236.46,pt:1,full:true,st:'Posto Avenida',rt:'urbano',n:'Tanque cheio inicial'},
+  {id:'d2',v:'demo-car',d:'2026-10-19',odo:42615,f:'Gasolina',l:37.900,p:6.150,t:233.09,pt:1,full:true,st:'Posto Avenida',rt:'misto',n:''},
+  {id:'d3',v:'demo-car',d:'2026-11-03',odo:43040,f:'Etanol',l:40.500,p:4.190,t:169.70,pt:0,full:true,st:'Posto Rota Sul',rt:'urbano',n:'Teste com etanol'},
+  {id:'d4',v:'demo-car',d:'2026-11-16',odo:43425,f:'Etanol',l:39.800,p:4.150,t:165.17,pt:1,full:true,st:'Posto Rota Sul',rt:'urbano',n:''},
+  {id:'d5',v:'demo-bike',d:'2026-10-10',odo:15200,f:'Gasolina',l:5.100,p:6.190,t:31.57,pt:0,full:true,st:'Posto Avenida',rt:'urbano',n:''},
+  {id:'d6',v:'demo-bike',d:'2026-10-28',odo:15385,f:'Gasolina',l:5.250,p:6.150,t:32.29,pt:0,full:true,st:'Posto Central',rt:'urbano',n:''},
+  {id:'d7',v:'demo-bike',d:'2026-11-15',odo:15578,f:'Gasolina',l:5.300,p:6.090,t:32.28,pt:0,full:true,st:'Posto Avenida',rt:'urbano',n:''}
 ];
 
-(function injectManifest() {
+// Manifest PWA dinâmico + Registro do Service Worker (sw.js) para funcionamento offline no GitHub Pages
+let deferredInstallPrompt = null;
+(function setupPWA() {
   try {
     const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="26" fill="#173247"/><text x="64" y="84" font-size="68" text-anchor="middle">⛽</text></svg>`;
     const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
     const manifest = {
       name: 'Meu Combustível',
       short_name: 'Combustível',
+      start_url: './',
+      scope: './',
       display: 'standalone',
       background_color: '#f2f5f7',
       theme_color: '#173247',
-      icons: [{src: iconUrl, sizes: '128x128', type: 'image/svg+xml'}]
+      icons: [{src: iconUrl, sizes: '128x128', type: 'image/svg+xml', purpose: 'any maskable'}]
     };
     const link = document.createElement('link');
     link.rel = 'manifest';
     link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
     document.head.appendChild(link);
   } catch (e) {}
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('install-btn');
+    if (btn) btn.classList.remove('hidden');
+  });
 })();
 
 let vehicles;
 try {
   const savedV = JSON.parse(localStorage.getItem(VKEY));
-  vehicles = Array.isArray(savedV) && savedV.length ? savedV : defaultVehicles.map(v => ({...v}));
+  vehicles = Array.isArray(savedV) ? savedV : [];
 } catch (e) {
-  vehicles = defaultVehicles.map(v => ({...v}));
+  vehicles = [];
 }
 
 let data;
 try {
-  data = JSON.parse(localStorage.getItem(KEY)) || initial.slice();
+  const savedD = JSON.parse(localStorage.getItem(KEY));
+  data = Array.isArray(savedD) ? savedD : [];
 } catch (e) {
-  data = initial.slice();
+  data = [];
 }
 
 let meta;
@@ -510,10 +561,18 @@ const todayISO = () => {
   return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
 };
 
+$('install-btn').onclick = async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  $('install-btn').classList.add('hidden');
+};
+
 function getEffectiveTankCap(vObj) {
   if (Number(vObj.tankCap) > 0) return Number(vObj.tankCap);
-  if (vObj.preset === 'palio') return 48;
-  if (vObj.preset === 'lead') return 6.5;
+  if (vObj.id === 'car' && vObj.preset === 'palio') return 48;
+  if (vObj.id === 'bike' && vObj.preset === 'lead') return 6.5;
   return null;
 }
 
@@ -521,8 +580,8 @@ function getEffectiveReserveLit(vObj) {
   if (vObj.reserveLit !== null && vObj.reserveLit !== undefined && vObj.reserveLit !== '' && Number(vObj.reserveLit) >= 0) {
     return Number(vObj.reserveLit);
   }
-  if (vObj.preset === 'palio') return 6.5;
-  if (vObj.preset === 'lead') return 1.8;
+  if (vObj.id === 'car' && vObj.preset === 'palio') return 6.5;
+  if (vObj.id === 'bike' && vObj.preset === 'lead') return 1.8;
   const cap = getEffectiveTankCap(vObj);
   return cap ? +(cap * 0.14).toFixed(2) : null;
 }
@@ -537,31 +596,31 @@ function volAtPoint(vObj, pt) {
   return effectiveRes + (clamped / max) * (cap - effectiveRes);
 }
 
+// Preserva total compatibilidade com backups anteriores (incluindo IDs 'car' e 'bike' antigos)
 function ensureVehiclesIntegrity() {
   const known = new Set(vehicles.map(v => v.id));
   let changed = false;
   vehicles = vehicles.map(v => {
-    let next = {...v};
+    const next = {...v};
     if (next.tankCap === undefined) {
-      next.tankCap = next.preset === 'palio' ? 48 : next.preset === 'lead' ? 6.5 : null;
+      next.tankCap = (next.id === 'car' && next.preset === 'palio') ? 48 : (next.id === 'bike' && next.preset === 'lead') ? 6.5 : null;
     }
     if (next.reserveLit === undefined) {
-      next.reserveLit = next.preset === 'palio' ? 6.5 : next.preset === 'lead' ? 1.8 : null;
+      next.reserveLit = (next.id === 'car' && next.preset === 'palio') ? 6.5 : (next.id === 'bike' && next.preset === 'lead') ? 1.8 : null;
     }
-    if (next.preset === 'palio') {
+    if (next.id === 'car' && next.preset === 'palio') {
       next.reserveMin = next.reserveMin ?? 5.5;
       next.reserveMax = next.reserveMax ?? 7.5;
-    } else if (next.preset === 'lead') {
-      next.reserveMin = next.reserveMin ?? 1.8;
-      next.reserveMax = next.reserveMax ?? 1.8;
     }
     return next;
   });
+
   for (const rec of data) {
     if (rec && rec.v && !known.has(rec.v)) {
-      const def = defaultVehicles.find(d => d.id === rec.v);
-      if (def) {
-        vehicles.push({...def});
+      if (rec.v === 'car') {
+        vehicles.push({id:'car', name:'Fiat Palio Fire Way 2015', short:'Palio 2015', kind:'car', fuels:'Gasolina e etanol', maxPoints:14, tankCap:48, reserveLit:6.5, reserveMin:5.5, reserveMax:7.5, preset:'palio'});
+      } else if (rec.v === 'bike') {
+        vehicles.push({id:'bike', name:'Honda Lead 110 2014', short:'Lead 110', kind:'bike', fuels:'Gasolina', maxPoints:8, tankCap:6.5, reserveLit:1.8, reserveMin:1.8, reserveMax:1.8, preset:'lead'});
       } else {
         const maxPt = Math.max(8, ...data.filter(x => x.v === rec.v && hasPt(x)).map(x => Number(x.pt)));
         const pretty = String(rec.v).replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
@@ -573,6 +632,9 @@ function ensureVehiclesIntegrity() {
           fuels: 'Gasolina e etanol',
           maxPoints: Math.min(30, maxPt || 8),
           tankCap: null,
+          reserveLit: null,
+          reserveMin: null,
+          reserveMax: null,
           preset: null
         });
       }
@@ -587,13 +649,14 @@ ensureVehiclesIntegrity();
 
 function getVehicle(id) {
   return vehicles.find(v => v.id === id) || {
-    id,
-    name: id === 'car' ? 'Fiat Palio Fire Way 2015' : id === 'bike' ? 'Honda Lead 110 2014' : id,
-    short: id,
-    kind: id === 'bike' ? 'bike' : 'car',
+    id: id || 'veiculo',
+    name: id || 'Veículo',
+    short: id || 'Veículo',
+    kind: 'car',
     fuels: 'Gasolina',
-    maxPoints: 14,
+    maxPoints: 8,
     tankCap: null,
+    reserveLit: null,
     preset: null
   };
 }
@@ -605,32 +668,25 @@ function formatPointsLabel(vId, pt) {
   if (pt === null || pt === undefined || pt === '') return 'Ponto não informado';
   const n = Number(pt);
   const vObj = getVehicle(vId);
-  const max = Number(vObj.maxPoints) || 14;
+  const max = Math.max(1, Number(vObj.maxPoints) || 8);
   const estVol = volAtPoint(vObj, n);
   const cap = getEffectiveTankCap(vObj);
   const resLit = getEffectiveReserveLit(vObj);
+  const hasRange = vObj.reserveMin !== null && vObj.reserveMin !== undefined &&
+                   vObj.reserveMax !== null && vObj.reserveMax !== undefined &&
+                   Number(vObj.reserveMin) !== Number(vObj.reserveMax);
 
-  if (vObj.preset === 'palio') {
-    const rMin = Number(vObj.reserveMin) || 5.5;
-    const rMax = Number(vObj.reserveMax) || 7.5;
-    if (n === 0) return `Reserva (0 pts · ~${fmt1(rMin)}–${fmt1(rMax)} L)`;
-    const vTxt = estVol !== null ? ` · ~${fmt1(estVol)} L` : '';
-    if (n === 6 || n === 7) return `${n}/14 pts (~1/2 tanque${vTxt})`;
-    if (n === 14) return `14/14 pts (Cheio F${cap ? ' · ' + fmt1(cap) + ' L' : ''})`;
-    return `${n}/14 pt(s) pós-reserva${vTxt}`;
-  }
-  if (vObj.preset === 'lead') {
-    const rVal = resLit !== null ? fmt1(resLit) : '1,8';
-    if (n === 0) return `Reserva (0 pts · faixa vermelha ~${rVal} L)`;
-    const vTxt = estVol !== null ? ` · ~${fmt1(estVol)} L` : '';
-    if (n === 4) return `${n}/8 pts (Meio tanque${vTxt})`;
-    if (n === 8) return `8/8 pts (Cheio F${cap ? ' · ' + fmt1(cap) + ' L' : ''})`;
-    return `${n}/8 pt(s) pós-reserva${vTxt}`;
+  if (n === 0) {
+    if (hasRange) return `Reserva (0 pts · ~${fmt1(vObj.reserveMin)}–${fmt1(vObj.reserveMax)} L)`;
+    if (resLit !== null) return `Reserva (0 pts · ~${fmt1(resLit)} L)`;
+    return 'Reserva (0 pts)';
   }
   const vTxt = estVol !== null ? ` · ~${fmt1(estVol)} L` : '';
-  if (n === 0) return `Reserva (0 pts${resLit !== null ? ' · ~' + fmt1(resLit) + ' L' : ''})`;
-  if (n === max) return `${n}/${max} pts (Tanque cheio F${vTxt})`;
-  return `${n}/${max} ponto(s) após a reserva${vTxt}`;
+  const midLow = Math.floor(max / 2);
+  const midHigh = Math.ceil(max / 2);
+  if (n === max) return `${n}/${max} pts (Cheio F${cap ? ' · ' + fmt1(cap) + ' L' : vTxt})`;
+  if (n === midLow || n === midHigh) return `${n}/${max} pts (~1/2 tanque${vTxt})`;
+  return `${n}/${max} pt(s) pós-reserva${vTxt}`;
 }
 
 function saveMeta() {
@@ -645,7 +701,7 @@ function save(markChange = false) {
   localStorage.setItem(KEY, JSON.stringify(data));
   localStorage.setItem(VKEY, JSON.stringify(vehicles));
   saveMeta();
-  $('notice').textContent = 'Salvo localmente às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '.';
+  $('notice').textContent = 'Salvo neste aparelho às ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) + '.';
 }
 
 function updateBackupStatusUI() {
@@ -653,25 +709,58 @@ function updateBackupStatusUI() {
   const lastAt = meta.lastBackupAt ? new Date(meta.lastBackupAt) : null;
   const daysSince = lastAt ? Math.floor((Date.now() - lastAt.getTime()) / 86400000) : null;
 
-  const needAlert = pending >= 5 || (pending > 0 && (daysSince === null || daysSince >= 30));
+  const needAlert = data.length > 0 && (pending >= 5 || (pending > 0 && (daysSince === null || daysSince >= 30)));
   $('backup-banner').classList.toggle('hidden', !needAlert);
   if (needAlert) {
     $('banner-backup-msg').textContent = lastAt
-      ? `⚠️ ${pending} alteração(ões) desde o último backup (feito há ${daysSince} dia(s)). Exporte um JSON para garantir seus dados.`
-      : `⚠️ Você já fez ${pending} alteração(ões) sem nenhum backup exportado ainda.`;
+      ? `⚠️ ${pending} alteração(ões) desde o último backup (há ${daysSince} dia(s)). Exporte um JSON para garantir seus dados.`
+      : `⚠️ Você já registrou ${pending} alteração(ões) sem exportar nenhum backup ainda.`;
   }
 
   if ($('backup-status-box')) {
     const lastStr = lastAt
       ? `${lastAt.toLocaleDateString('pt-BR')} às ${lastAt.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})}`
       : 'Nenhum backup exportado neste navegador';
-    $('backup-status-box').innerHTML = `<b>Status atual:</b> Último backup: ${esc(lastStr)} · Alterações pendentes: <b>${pending}</b>`;
+    $('backup-status-box').innerHTML = `<b>Status neste aparelho:</b> ${vehicles.length} veículo(s) · ${data.length} abastecimento(s) · Último backup: ${esc(lastStr)} · Alterações pendentes: <b>${pending}</b>`;
   }
 }
 
 function updateStationSuggestions() {
   const stations = [...new Set(data.map(x => String(x.st || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   $('station-suggestions').innerHTML = stations.map(s => `<option value="${esc(s)}"></option>`).join('');
+}
+
+// Construtores dinâmicos dos 3 estilos de marcadores visuais (adaptáveis a qualquer quantidade de pontos 1..30)
+function buildAmberLcdBars(maxPoints) {
+  const max = Math.max(1, Math.min(30, parseInt(maxPoints, 10) || 14));
+  const midA = Math.floor(max / 2);
+  const midB = Math.ceil(max / 2);
+  let html = `
+    <button type="button" class="lcd-seg res" data-pt="0" title="Reserva (0 pontos acima)">R</button>
+    <button type="button" class="lcd-seg res" data-pt="0" title="Reserva (0 pontos acima)">R</button>
+  `;
+  for (let i = 1; i <= max; i++) {
+    const h = 24 + Math.round((i / max) * 24);
+    const extra = (i === midA || i === midB) ? ' (~1/2 tanque)' : (i === max ? ' (Tanque cheio F)' : '');
+    html += `<button type="button" class="lcd-seg" style="height:${h}px" data-pt="${i}" title="${i}/${max} ponto(s) acima da reserva${extra}">${i}</button>`;
+  }
+  $('palio-bars').innerHTML = html;
+  $('palio-mid-label').textContent = midA === midB ? `1/2 (${midA})` : `1/2 (${midA}–${midB})`;
+  $('palio-max-label').textContent = `Cheio F (${max})`;
+}
+
+function buildDarkAnalogBars(maxPoints) {
+  const max = Math.max(1, Math.min(30, parseInt(maxPoints, 10) || 8));
+  const mid = Math.round(max / 2);
+  let html = `<button type="button" class="lead-seg res" style="height:28px;min-width:38px" data-pt="0" title="Reserva — faixa vermelha (0 pontos)">RES</button>`;
+  for (let i = 1; i <= max; i++) {
+    const isMajor = (i === mid || i === max);
+    const h = i === max ? 50 : (i === mid ? 44 : 26 + Math.round((i / max) * 18));
+    const extra = i === mid ? ' (Meio tanque)' : (i === max ? ' (Cheio F)' : '');
+    html += `<button type="button" class="lead-seg${isMajor ? ' major' : ''}" style="height:${h}px" data-pt="${i}" title="${i}/${max} ponto(s) acima da reserva${extra}">${i}</button>`;
+  }
+  $('lead-bars').innerHTML = html;
+  $('lead-max-label').textContent = `Cheio F (${max})`;
 }
 
 function buildCustomGaugeBars(maxPoints) {
@@ -687,18 +776,7 @@ function buildCustomGaugeBars(maxPoints) {
 }
 
 function initGauges() {
-  const palioWrap = $('palio-bars');
-  let pHtml = `
-    <button type="button" class="lcd-seg res" data-pt="0" title="Reserva (0 pontos acima)">R</button>
-    <button type="button" class="lcd-seg res" data-pt="0" title="Reserva (0 pontos acima)">R</button>
-  `;
-  for (let i = 1; i <= 14; i++) {
-    const h = 24 + Math.round(i * 1.6);
-    const extra = (i === 6 || i === 7) ? ' (1/2 tanque)' : (i === 14 ? ' (Tanque cheio F)' : '');
-    pHtml += `<button type="button" class="lcd-seg" style="height:${h}px" data-pt="${i}" title="${i} ponto(s) acima da reserva${extra}">${i}</button>`;
-  }
-  palioWrap.innerHTML = pHtml;
-  palioWrap.addEventListener('click', e => {
+  $('palio-bars').addEventListener('click', e => {
     const btn = e.target.closest('[data-pt]');
     if (!btn) return;
     $('points').value = btn.dataset.pt;
@@ -706,16 +784,7 @@ function initGauges() {
   });
   $('palio-lcd-clear').onclick = () => { $('points').value = ''; syncGauges(); };
 
-  const leadWrap = $('lead-bars');
-  let lHtml = `<button type="button" class="lead-seg res" style="height:28px;min-width:38px" data-pt="0" title="Reserva — faixa vermelha (0 pontos)">RES</button>`;
-  for (let i = 1; i <= 8; i++) {
-    const isMajor = (i === 4 || i === 8);
-    const h = i === 8 ? 50 : (i === 4 ? 44 : 26 + i * 2);
-    const extra = i === 4 ? ' (Traço longo — Meio tanque)' : (i === 8 ? ' (Barra grossa — Cheio F)' : '');
-    lHtml += `<button type="button" class="lead-seg${isMajor ? ' major' : ''}" style="height:${h}px" data-pt="${i}" title="${i} ponto(s) acima da reserva${extra}">${i}</button>`;
-  }
-  leadWrap.innerHTML = lHtml;
-  leadWrap.addEventListener('click', e => {
+  $('lead-bars').addEventListener('click', e => {
     const btn = e.target.closest('[data-pt]');
     if (!btn) return;
     $('points').value = btn.dataset.pt;
@@ -736,8 +805,9 @@ function initGauges() {
 
 function syncGauges() {
   const vId = $('vehicle').value;
+  if (!vId) return;
   const vObj = getVehicle(vId);
-  const max = Number(vObj.maxPoints) || 14;
+  const max = Math.max(1, Number(vObj.maxPoints) || 8);
   const raw = $('points').value.trim();
   const pt = raw === '' ? null : parseInt(raw, 10);
 
@@ -775,9 +845,14 @@ function syncVehicleSelectors() {
     selected = 'all';
   }
 
-  $('header-vehicles').textContent = vehicles.map(v => v.name).join(' · ');
+  const hasVehicles = vehicles.length > 0;
+  $('onboarding-box').classList.toggle('hidden', hasVehicles);
 
-  $('vehicle-bar').innerHTML = [
+  $('header-vehicles').textContent = hasVehicles
+    ? vehicles.map(v => v.name).join(' · ')
+    : 'Controle de abastecimentos e consumo real';
+
+  $('vehicle-bar').innerHTML = hasVehicles ? [
     `<button type="button" class="v-btn ${selected === 'all' ? 'active' : ''}" onclick="choose('all')">📊 <b>Todos</b><div class="muted">Visão geral (${vehicles.length})</div></button>`,
     ...vehicles.map(v => {
       const cap = getEffectiveTankCap(v);
@@ -789,10 +864,13 @@ function syncVehicleSelectors() {
         <div class="muted">${esc(v.fuels || 'Combustível')} · ${Number(v.maxPoints) || 8} pts${esc(capTxt)}</div>
       </button>`;
     })
-  ].join('');
+  ].join('') : '';
 
   const prevFormVal = $('vehicle').value;
-  $('vehicle').innerHTML = vehicles.map(v => `<option value="${esc(v.id)}">${vIcon(v)} ${esc(v.name)}</option>`).join('');
+  $('vehicle').innerHTML = hasVehicles
+    ? vehicles.map(v => `<option value="${esc(v.id)}">${vIcon(v)} ${esc(v.name)}</option>`).join('')
+    : '<option value="">Cadastre um veículo primeiro</option>';
+
   if (vehicles.some(v => v.id === prevFormVal)) {
     $('vehicle').value = prevFormVal;
   } else if (vehicles[0]) {
@@ -824,7 +902,6 @@ function updatePeriodOptions() {
   sel.value = months.includes(current) ? current : 'all';
 }
 
-// Estima litros brutos de um único passo prev -> curr (usado em trechos abertos ou como peso relativo dentro de ciclos)
 function rawStepEstimate(vObj, prev, curr) {
   const km = Number(curr.odo) - Number(prev.odo);
   const cap = getEffectiveTankCap(vObj);
@@ -852,7 +929,6 @@ function rawStepEstimate(vObj, prev, curr) {
   return {l: Number(curr.l), mode: 'Parcial estimado', byGauge: false};
 }
 
-// Motor v3: detecta Ciclos Fechados Exatos (Tanque Cheio -> Cheio ou Mesmo Ponto -> Mesmo Ponto com múltiplos parciais) e trechos abertos
 function computeVehicleIntervals(vId) {
   const vObj = getVehicle(vId);
   const allOrdered = ordered(vId);
@@ -861,7 +937,6 @@ function computeVehicleIntervals(vId) {
   const n = allOrdered.length;
   if (n < 2) return {allOrdered, list, byEntryId};
 
-  // Verifica se todos os subpassos em [a..b] têm odômetro crescente e litros válidos
   const validSpan = (a, b) => {
     for (let k = a + 1; k <= b; k++) {
       if ((Number(allOrdered[k].odo) - Number(allOrdered[k - 1].odo)) <= 0) return false;
@@ -878,7 +953,6 @@ function computeVehicleIntervals(vId) {
     let closedType = null;
     let b = -1;
 
-    // Prioridade 1: Ciclo Fechado Tanque Cheio -> Tanque Cheio (1 ou vários abastecimentos)
     if (startRec.full) {
       for (let j = a + 1; j < n; j++) {
         if (!validSpan(j - 1, j)) break;
@@ -890,7 +964,6 @@ function computeVehicleIntervals(vId) {
       }
     }
 
-    // Prioridade 2: Ciclo Fechado Mesmo Ponto -> Mesmo Ponto antes de abastecer (sem encher no meio)
     if (b === -1 && !startRec.full && hasPt(startRec)) {
       const targetPt = Number(startRec.pt);
       for (let j = a + 1; j < n; j++) {
@@ -900,7 +973,7 @@ function computeVehicleIntervals(vId) {
           closedType = 'point';
           break;
         }
-        if (allOrdered[j].full) break; // Encheu o tanque antes de retornar ao mesmo ponto
+        if (allOrdered[j].full) break;
       }
     }
 
@@ -910,7 +983,6 @@ function computeVehicleIntervals(vId) {
       const stepsCount = b - a;
       const totalKm = Number(allOrdered[b].odo) - Number(allOrdered[a].odo);
 
-      // Litros exatos consumidos no ciclo fechado
       let totalLiters = 0;
       let totalCycleCost = 0;
       const fuelsInCycle = new Set();
@@ -928,8 +1000,6 @@ function computeVehicleIntervals(vId) {
       }
 
       const singleFuel = fuelsInCycle.size === 1;
-
-      // Pesos relativos para distribuir os litros exatos do ciclo entre cada subpasso
       const rawWeights = [];
       for (let k = a + 1; k <= b; k++) {
         const kmStep = Number(allOrdered[k].odo) - Number(allOrdered[k - 1].odo);
@@ -1002,7 +1072,6 @@ function computeVehicleIntervals(vId) {
       continue;
     }
 
-    // Prioridade 3: Passo aberto (estimado) a -> a+1
     if (validSpan(a, a + 1)) {
       const prev = allOrdered[a];
       const curr = allOrdered[a + 1];
@@ -1049,7 +1118,6 @@ function stats(vId, per = 'all') {
   const inPeriod = per === 'all' ? allOrdered : allOrdered.filter(x => x.d.startsWith(per));
   const intervals = per === 'all' ? list : list.filter(x => x.d.startsWith(per));
 
-  // Conta ciclos completos presentes no recorte para garantir selo Exato fiel
   const cycleCountsInSlice = {};
   intervals.forEach(iv => {
     if (iv.cycleId) cycleCountsInSlice[iv.cycleId] = (cycleCountsInSlice[iv.cycleId] || 0) + 1;
@@ -1081,7 +1149,6 @@ function stats(vId, per = 'all') {
     return by;
   };
 
-  // Resumo por perfil de uso (Urbano / Estrada / Misto)
   const byRoute = {};
   ['urbano', 'estrada', 'misto'].forEach(rt => {
     const q = intervals.filter(x => x.rt === rt);
@@ -1096,7 +1163,6 @@ function stats(vId, per = 'all') {
   const kmTotal = intervals.reduce((s, x) => s + x.km, 0);
   const costEvalTotal = intervals.reduce((s, x) => s + x.cost, 0);
 
-  // Ritmo médio (km/dia) entre primeiro e último registro do recorte
   let spanDays = 0;
   let spanKm = 0;
   if (inPeriod.length >= 2) {
@@ -1118,8 +1184,8 @@ function stats(vId, per = 'all') {
     byAllTime: summarize(list, false),
     byRoute,
     lastPrices: {
-      Gasolina: lastGas ? Number(lastGas.p) : 6.59,
-      Etanol: lastEta ? Number(lastEta.p) : 4.79
+      Gasolina: lastGas ? Number(lastGas.p) : 6.29,
+      Etanol: lastEta ? Number(lastEta.p) : 4.39
     },
     spent: inPeriod.reduce((s, x) => s + Number(x.t || 0), 0),
     liters: inPeriod.reduce((s, x) => s + Number(x.l || 0), 0),
@@ -1155,6 +1221,10 @@ function buildFlexVerdictHtml(avgGas, avgEta, pGas, pEta) {
 }
 
 function renderAutonomy(calc) {
+  if (!calc.length) {
+    $('autonomy-content').innerHTML = '<p class="muted" style="margin:0">Cadastre um veículo e registre abastecimentos para ver a projeção de autonomia.</p>';
+    return;
+  }
   const items = calc.map(({vObj, s}) => {
     const last = s.a.at(-1);
     if (!last) {
@@ -1207,7 +1277,7 @@ function renderAutonomy(calc) {
   $('autonomy-content').innerHTML = items.join('');
 }
 
-function renderChart(calc, per) {
+function renderChart(calc) {
   const wrap = $('svg-chart-wrap');
   chartPointsLookup = [];
   const seriesList = [];
@@ -1302,12 +1372,7 @@ function renderChart(calc, per) {
   let circlesSvg = '';
   seriesList.forEach(ser => {
     if (ser.points.length > 1) {
-      const coords = ser.points.map((p, idx) => {
-        // Desempata múltiplos pontos na mesma data com leve deslocamento horizontal
-        const x = xForDate(p.d);
-        const y = yForVal(p.val);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ');
+      const coords = ser.points.map(p => `${xForDate(p.d).toFixed(1)},${yForVal(p.val).toFixed(1)}`).join(' ');
       polylinesSvg += `<polyline fill="none" stroke="${ser.color}" stroke-width="2.3" ${ser.dash ? `stroke-dasharray="${ser.dash}"` : ''} points="${coords}"/>`;
     }
     ser.points.forEach(p => {
@@ -1358,8 +1423,7 @@ document.querySelectorAll('[data-chart-mode]').forEach(btn => {
   };
 });
 
-function renderStations(calc, per) {
-  // Agrega postos pelo combustível que efetivamente rodou no trecho (iv.st) + preços médios praticados na compra
+function renderStations(calc) {
   const map = new Map();
 
   calc.forEach(({vObj, s}) => {
@@ -1376,7 +1440,6 @@ function renderStations(calc, per) {
   });
 
   if (!map.size) {
-    // Verifica se há postos recém-cadastrados que ainda não fecharam trecho
     const recentStations = calc.flatMap(({s}) => s.inPeriod).filter(r => r.st);
     $('station-stats').innerHTML = recentStations.length
       ? `<p class="muted" style="margin:0">${recentStations.length} abastecimento(s) já possuem posto informado. Assim que o próximo abastecimento fechar o trecho, o ranking de km/L por posto aparecerá aqui.</p>`
@@ -1413,7 +1476,7 @@ function render() {
   const activeV = selected === 'all' ? null : getVehicle(selected);
   $('heading').textContent = activeV ? `Meu ${vShort(activeV)}` : 'Visão geral';
 
-  const targetVehicles = selected === 'all' ? vehicles.map(v => v.id) : [selected];
+  const targetVehicles = selected === 'all' ? vehicles.map(v => v.id) : (vehicles.length ? [selected] : []);
   const calc = targetVehicles.map(vId => ({vObj: getVehicle(vId), s: stats(vId, per)}));
 
   const totalSpent = calc.reduce((s, c) => s + c.s.spent, 0);
@@ -1422,7 +1485,6 @@ function render() {
   const totalKm = calc.reduce((s, c) => s + c.s.km, 0);
   const totalEvalCost = calc.reduce((s, c) => s + c.s.evalCost, 0);
 
-  // Soma do ritmo diário de cada veículo ativo no período
   let totalKmPerDay = 0;
   let hasPace = false;
   calc.forEach(({s}) => {
@@ -1449,10 +1511,10 @@ function render() {
   }
 
   renderAutonomy(calc);
-  renderChart(calc, per);
-  renderStations(calc, per);
+  renderChart(calc);
+  renderStations(calc);
 
-  $('stats').innerHTML = calc.map(({vObj, s}) => {
+  $('stats').innerHTML = calc.length ? calc.map(({vObj, s}) => {
     const fuelHtml = Object.entries(s.by)
       .filter(([, x]) => x.l > 0)
       .map(([f, x]) => `
@@ -1516,7 +1578,7 @@ function render() {
         ${routeHtml}
         ${flexHtml}
       </div>`;
-  }).join('');
+  }).join('') : '<p class="muted" style="margin:0">Nenhum veículo cadastrado ainda.</p>';
 
   const filteredRecent = (selected === 'all' ? data : data.filter(x => x.v === selected))
     .filter(x => per === 'all' || x.d.startsWith(per))
@@ -1614,25 +1676,34 @@ function history() {
 }
 
 function renderVehiclesList() {
+  if (!vehicles.length) {
+    $('vehicles-list').innerHTML = '<p class="muted" style="margin:0">Nenhum veículo cadastrado. Preencha o formulário acima para adicionar seu carro ou moto.</p>';
+    return;
+  }
   $('vehicles-list').innerHTML = vehicles.map(v => {
     const count = data.filter(x => x.v === v.id).length;
-    const isBuiltIn = (v.id === 'car' || v.id === 'bike');
     const cap = getEffectiveTankCap(v);
     const resL = getEffectiveReserveLit(v);
-    const resRangeTxt = (v.reserveMin && v.reserveMax)
+    const hasRange = v.reserveMin !== null && v.reserveMin !== undefined &&
+                     v.reserveMax !== null && v.reserveMax !== undefined &&
+                     Number(v.reserveMin) !== Number(v.reserveMax);
+    const resRangeTxt = hasRange
       ? `${fmt1(v.reserveMin)}–${fmt1(v.reserveMax)} L (média ${fmt1(resL)} L)`
       : (resL !== null ? `${fmt1(resL)} L` : '');
+    const styleName = GAUGE_NAMES[v.preset || ''] || 'Padrão Azul';
+
     return `
       <div class="entry">
         <b>${vIcon(v)} ${esc(v.name)}</b>
-        <div class="muted">
-          Apelido: ${esc(vShort(v))} · Combustíveis: ${esc(v.fuels || 'Não informado')} ·
+        <span class="badge route">${esc(styleName)}</span>
+        <div class="muted" style="margin-top:3px">
+          Combustíveis: ${esc(v.fuels || 'Não informado')} ·
           <b>${Number(v.maxPoints) || 8} pts pós-reserva</b>${cap ? ` · Tanque: <b>${fmt1(cap)} L</b>` : ''}${resRangeTxt ? ` · Reserva: <b>${esc(resRangeTxt)}</b>` : ''} ·
           ${count} abastecimento(s)
         </div>
         <div class="actions">
           <button type="button" class="small" data-vedit="${esc(v.id)}">Editar</button>
-          ${!isBuiltIn ? `<button type="button" class="small danger" data-vdel="${esc(v.id)}">Excluir</button>` : ''}
+          <button type="button" class="small danger" data-vdel="${esc(v.id)}">Excluir</button>
         </div>
       </div>`;
   }).join('');
@@ -1646,6 +1717,7 @@ function updateVehicleFormPreview() {
   const rMin = parseFloat($('vresmin').value);
   const rMax = parseFloat($('vresmax').value);
   const rSingle = parseFloat($('vres').value);
+  const styleLabel = GAUGE_NAMES[$('vgauge').value || ''] || 'Padrão Azul';
 
   const hasMin = Number.isFinite(rMin) && rMin >= 0;
   const hasMax = Number.isFinite(rMax) && rMax >= 0;
@@ -1654,7 +1726,7 @@ function updateVehicleFormPreview() {
   let resText = 'não informada';
   let avgRes = null;
   if (hasMin && hasMax) {
-    avgRes = (rMin + rMax) / 2;
+    avgRes = hasSingle ? rSingle : (rMin + rMax) / 2;
     resText = `${fmt1(rMin)}–${fmt1(rMax)} L (média ${fmt1(avgRes)} L)`;
   } else if (hasSingle) {
     avgRes = rSingle;
@@ -1673,11 +1745,12 @@ function updateVehicleFormPreview() {
     stepText = ` · ~${fmt1(usable / pts)} L/ponto`;
   }
 
-  box.innerHTML = `<b>Prévia da escala:</b> Reserva (0 pts) = <b>${esc(resText)}</b> · Pontos pós-reserva: <b>${pts}</b>${cap > 0 ? ` · Tanque: <b>${fmt1(cap)} L</b>` : ''}${esc(stepText)}`;
+  box.innerHTML = `<b>Prévia (${esc(styleLabel)}):</b> Reserva (0 pts) = <b>${esc(resText)}</b> · Pontos pós-reserva: <b>${pts}</b>${cap > 0 ? ` · Tanque: <b>${fmt1(cap)} L</b>` : ''}${esc(stepText)}`;
 }
 
-['vpoints', 'vtank', 'vres', 'vresmin', 'vresmax'].forEach(id => {
+['vpoints', 'vtank', 'vres', 'vresmin', 'vresmax', 'vgauge'].forEach(id => {
   $(id).addEventListener('input', updateVehicleFormPreview);
+  $(id).addEventListener('change', updateVehicleFormPreview);
 });
 
 $('vehicles-list').addEventListener('click', e => {
@@ -1690,6 +1763,7 @@ $('vehicles-list').addEventListener('click', e => {
 function resetVehicleForm() {
   $('vehicleform').reset();
   $('vid').value = '';
+  $('vgauge').value = '';
   $('vpoints').value = '8';
   $('vtank').value = '';
   $('vres').value = '';
@@ -1707,6 +1781,7 @@ $('vehicleform').onsubmit = e => {
   const name = $('vname').value.trim();
   const kind = $('vtype').value === 'bike' ? 'bike' : 'car';
   const fuels = $('vfuels').value.trim() || (kind === 'bike' ? 'Gasolina' : 'Gasolina e etanol');
+  const preset = $('vgauge').value || null;
   const maxPoints = Math.max(1, Math.min(30, parseInt($('vpoints').value, 10) || 8));
   const tankRaw = parseFloat($('vtank').value);
   const tankCap = (Number.isFinite(tankRaw) && tankRaw >= 2) ? +tankRaw.toFixed(1) : null;
@@ -1726,10 +1801,11 @@ $('vehicleform').onsubmit = e => {
   if (!name) return;
 
   const shortWords = name.split(/\s+/).slice(0, 2).join(' ');
+  const wasEmpty = vehicles.length === 0;
 
   if (idEdit) {
     vehicles = vehicles.map(v => v.id === idEdit
-      ? {...v, name, short: v.preset ? v.short : shortWords, kind, fuels, maxPoints, tankCap, reserveLit, reserveMin, reserveMax}
+      ? {...v, name, short: shortWords, kind, fuels, maxPoints, tankCap, reserveLit, reserveMin, reserveMax, preset}
       : v
     );
   } else {
@@ -1746,7 +1822,7 @@ $('vehicleform').onsubmit = e => {
       reserveLit,
       reserveMin,
       reserveMax,
-      preset: null
+      preset
     });
     selected = uniqueId;
   }
@@ -1756,7 +1832,14 @@ $('vehicleform').onsubmit = e => {
   syncVehicleSelectors();
   renderVehiclesList();
   render();
-  alert('Veículo salvo com sucesso!');
+
+  if (wasEmpty) {
+    if (confirm('Veículo cadastrado com sucesso! Deseja registrar o primeiro abastecimento agora?')) {
+      page('form');
+    }
+  } else {
+    alert('Veículo salvo com sucesso!');
+  }
 };
 
 function editVehicle(id) {
@@ -1767,6 +1850,7 @@ function editVehicle(id) {
   $('vname').value = v.name;
   $('vtype').value = v.kind || 'car';
   $('vfuels').value = v.fuels || '';
+  $('vgauge').value = v.preset || '';
   $('vpoints').value = Number(v.maxPoints) || 8;
   const cap = getEffectiveTankCap(v);
   const resL = getEffectiveReserveLit(v);
@@ -1779,17 +1863,16 @@ function editVehicle(id) {
 }
 
 function deleteVehicle(id) {
-  if (id === 'car' || id === 'bike') {
-    alert('Os veículos padrão iniciais não podem ser excluídos, apenas editados.');
-    return;
-  }
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
   const linked = data.filter(x => x.v === id).length;
   const msg = linked > 0
-    ? `Este veículo possui ${linked} abastecimento(s) registrado(s). Excluir o veículo e esses abastecimentos?`
-    : 'Excluir este veículo?';
+    ? `Excluir "${v.name}" e todos os seus ${linked} abastecimento(s) registrado(s)?`
+    : `Excluir o veículo "${v.name}"?`;
   if (!confirm(msg)) return;
-  vehicles = vehicles.filter(v => v.id !== id);
+  vehicles = vehicles.filter(x => x.id !== id);
   data = data.filter(x => x.v !== id);
+  delete flexSimPrices[id];
   if (selected === id) selected = 'all';
   save(true);
   syncVehicleSelectors();
@@ -1818,10 +1901,14 @@ $('route-buttons').addEventListener('click', e => {
   setRouteUI(btn.dataset.route);
 });
 
-// Sugestão inteligente do último preço pago e último odômetro
 function refreshFormSmartHints(allowAutoFillPrice = false) {
   const vId = $('vehicle').value;
   const fuel = $('fuel').value;
+  if (!vId) {
+    $('odo-hint').innerHTML = '';
+    $('price-hint').innerHTML = '';
+    return;
+  }
   const allV = ordered(vId);
   const lastAny = allV.at(-1);
 
@@ -1857,11 +1944,18 @@ function refreshFormSmartHints(allowAutoFillPrice = false) {
 }
 
 function page(p) {
+  if (p === 'form' && vehicles.length === 0) {
+    alert('Cadastre seu primeiro veículo antes de registrar um abastecimento.');
+    p = 'vehicles';
+  }
   ['dash', 'hist', 'form', 'vehicles', 'backup'].forEach(x => $(x).classList.toggle('hidden', x !== p));
   document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === p));
   if (p === 'dash') render();
   if (p === 'hist') history();
-  if (p === 'vehicles') renderVehiclesList();
+  if (p === 'vehicles') {
+    renderVehiclesList();
+    updateVehicleFormPreview();
+  }
   if (p === 'backup') updateBackupStatusUI();
   if (p === 'form' && !$('eid').value) {
     syncVehicleSelectors();
@@ -1875,6 +1969,12 @@ function page(p) {
 }
 
 document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => page(b.dataset.page));
+
+// Botões do cartão de boas-vindas (onboarding)
+$('onb-new-vehicle').onclick = () => { page('vehicles'); $('vname').focus(); };
+$('onb-import-btn').onclick = () => { page('backup'); $('import').click(); };
+$('onb-demo-btn').onclick = loadDemoData;
+
 window.choose = v => {
   selected = v;
   if ($('filter')) $('filter').value = v;
@@ -1888,8 +1988,14 @@ $('search').oninput = history;
 
 function updateGaugeHelp() {
   const vId = $('vehicle').value;
+  if (!vId) return;
   const vObj = getVehicle(vId);
   const max = Math.max(1, Math.min(30, parseInt(vObj.maxPoints, 10) || 8));
+  const cap = getEffectiveTankCap(vObj);
+  const resL = getEffectiveReserveLit(vObj);
+  const hasRange = vObj.reserveMin !== null && vObj.reserveMin !== undefined &&
+                   vObj.reserveMax !== null && vObj.reserveMax !== undefined &&
+                   Number(vObj.reserveMin) !== Number(vObj.reserveMax);
 
   $('palio-lcd').classList.toggle('hidden', vObj.preset !== 'palio');
   $('lead-gauge').classList.toggle('hidden', vObj.preset !== 'lead');
@@ -1900,24 +2006,24 @@ function updateGaugeHelp() {
     $('points').value = String(max);
   }
 
+  const capInfo = cap
+    ? ` (${fmt1(cap)} L` + (hasRange ? ` · reserva ~${fmt1(vObj.reserveMin)}–${fmt1(vObj.reserveMax)} L` : (resL !== null ? ` · reserva ${fmt1(resL)} L` : '')) + ')'
+    : '';
+
   if (vObj.preset === 'palio') {
-    const rMin = fmt1(vObj.reserveMin || 5.5);
-    const rMax = fmt1(vObj.reserveMax || 7.5);
-    const rAvg = fmt1(getEffectiveReserveLit(vObj) ?? 6.5);
-    $('points').placeholder = 'Em branco = não observou (0 = reserva, 1 a 14)';
-    $('gaugehelp').textContent = `Palio (48 L · reserva ~${rMin}–${rMax} L, média ${rAvg} L): os 2 blocos inferiores vazados são a Reserva (0). Acima vão os pontos de 1 a 14 (6/7 = 1/2 tanque; 14 = F).`;
-    $('points-hint').textContent = 'Em branco = não informado · 0 = chegou na reserva · 6/7 = chegou com meio tanque · 14 = já estava cheio.';
+    buildAmberLcdBars(max);
+    $('points').placeholder = `Em branco = não observou (0 = reserva, 1 a ${max})`;
+    $('gaugehelp').textContent = `${vObj.name}${capInfo}: os blocos inferiores R representam a Reserva (0). Acima vão os pontos de 1 a ${max} (${max} = Cheio F).`;
   } else if (vObj.preset === 'lead') {
-    const rVal = fmt1(getEffectiveReserveLit(vObj) ?? 1.8);
-    $('points').placeholder = 'Em branco = não observou (0 = reserva vermelha, 1 a 8)';
-    $('gaugehelp').textContent = `Lead 110 (6,5 L · reserva ${rVal} L): a faixa vermelha inferior é a Reserva (0). Acima dela vão os 8 traços brancos de 1 a 8 (4 = meio tanque; 8 = barra grossa F).`;
-    $('points-hint').textContent = 'Em branco = não informado · 0 = chegou na reserva (faixa vermelha) · 4 = meio tanque · 8 = já estava cheio.';
+    buildDarkAnalogBars(max);
+    $('points').placeholder = `Em branco = não observou (0 = reserva vermelha, 1 a ${max})`;
+    $('gaugehelp').textContent = `${vObj.name}${capInfo}: a faixa vermelha inferior é a Reserva (0). Acima vão os traços brancos de 1 a ${max} (${max} = Cheio F).`;
   } else {
     buildCustomGaugeBars(max);
     $('points').placeholder = `Em branco = não observou (0 = reserva, 1 a ${max})`;
-    $('gaugehelp').textContent = `${vObj.name}: ${max} ponto(s) após a reserva (0 = reserva; ${max} = tanque cheio).`;
-    $('points-hint').textContent = `Em branco = não informado · 0 = chegou na reserva · 1 a ${max} = pontos antes de abastecer.`;
+    $('gaugehelp').textContent = `${vObj.name}${capInfo}: ${max} ponto(s) após a reserva (0 = reserva; ${max} = tanque cheio).`;
   }
+  $('points-hint').textContent = `Em branco = não observado · 0 = chegou na reserva · 1 a ${max} = pontos acesos antes de abastecer.`;
   syncGauges();
 }
 
@@ -1933,7 +2039,6 @@ function recalcFromPair(changedId) {
   const p = parseFloat($('price').value);
   const t = parseFloat($('total').value);
 
-  // Se o preço foi pré-preenchido e o usuário informou o Total (ou clicou num atalho R$), calcula Litros direto
   if (changedId === 'total' && p > 0 && t > 0 && !editedFields.includes('qty')) {
     $('qty').value = (t / p).toFixed(3);
     editedFields = ['total', 'price'];
@@ -1985,6 +2090,11 @@ $('entryform').onsubmit = e => {
   e.preventDefault();
   const id = $('eid').value;
   const v = $('vehicle').value;
+  if (!v) {
+    alert('Cadastre um veículo primeiro.');
+    page('vehicles');
+    return;
+  }
   const d = $('date').value;
   const o = +$('odo').value;
   const l = +parseFloat($('qty').value).toFixed(3);
@@ -2080,11 +2190,15 @@ function download(c, n, t) {
 }
 
 function doExportJson() {
+  if (!vehicles.length && !data.length) {
+    alert('Ainda não há dados para exportar.');
+    return;
+  }
   meta.lastBackupAt = new Date().toISOString();
   meta.pendingChanges = 0;
   saveMeta();
   download(
-    JSON.stringify({app: 'Meu Combustível', version: 7, exportedAt: meta.lastBackupAt, vehicles, records: data}, null, 2),
+    JSON.stringify({app: 'Meu Combustível', version: 8, exportedAt: meta.lastBackupAt, vehicles, records: data}, null, 2),
     'meu-combustivel-backup.json',
     'application/json'
   );
@@ -2094,6 +2208,10 @@ $('export').onclick = doExportJson;
 $('banner-export-btn').onclick = doExportJson;
 
 $('csv').onclick = () => {
+  if (!data.length) {
+    alert('Ainda não há abastecimentos para exportar.');
+    return;
+  }
   const intervalMaps = new Map();
   vehicles.forEach(v => intervalMaps.set(v.id, computeVehicleIntervals(v.id).byEntryId));
 
@@ -2134,19 +2252,22 @@ $('import').onchange = async e => {
     const j = JSON.parse(await e.target.files[0].text());
     const r = Array.isArray(j) ? j : j.records;
     if (!Array.isArray(r) || !r.every(x => x.id && x.v && x.d && Number(x.l) > 0)) throw 0;
-    if (confirm(`Importar ${r.length} registros e substituir os dados atuais?`)) {
-      if (Array.isArray(j.vehicles) && j.vehicles.length) {
-        vehicles = j.vehicles;
-      }
+    const msg = data.length
+      ? `Importar ${r.length} registro(s) e substituir os dados atuais deste aparelho?`
+      : `Importar ${r.length} registro(s) do backup?`;
+    if (confirm(msg)) {
+      vehicles = (Array.isArray(j.vehicles) && j.vehicles.length) ? j.vehicles : [];
       data = r;
       ensureVehiclesIntegrity();
       Object.keys(flexSimPrices).forEach(k => delete flexSimPrices[k]);
+      selected = 'all';
       meta.lastBackupAt = new Date().toISOString();
       meta.pendingChanges = 0;
       save(false);
       render();
       history();
       renderVehiclesList();
+      page('dash');
       alert('Backup importado com sucesso!');
     }
   } catch (err) {
@@ -2155,22 +2276,45 @@ $('import').onchange = async e => {
   e.target.value = '';
 };
 
-$('restore').onclick = () => {
-  if (confirm('Restaurar veículos e dados iniciais? Todos os registros e veículos adicionados serão substituídos.')) {
-    vehicles = defaultVehicles.map(v => ({...v}));
-    data = initial.slice();
+function loadDemoData() {
+  if (data.length > 0 && !confirm('Substituir os dados atuais pelos dados fictícios de demonstração?')) return;
+  vehicles = demoVehicles.map(v => ({...v}));
+  data = demoRecords.map(r => ({...r}));
+  Object.keys(flexSimPrices).forEach(k => delete flexSimPrices[k]);
+  selected = 'all';
+  meta.pendingChanges = 0;
+  save(false);
+  render();
+  history();
+  renderVehiclesList();
+  page('dash');
+}
+
+$('load-demo').onclick = loadDemoData;
+
+$('wipe-all').onclick = () => {
+  if (!vehicles.length && !data.length) {
+    alert('Este aparelho já está sem nenhum dado salvo.');
+    return;
+  }
+  if (confirm('ATENÇÃO: Apagar permanentemente todos os veículos e abastecimentos salvos neste navegador? (Exporte um backup JSON antes se quiser guardar uma cópia)')) {
+    vehicles = [];
+    data = [];
     Object.keys(flexSimPrices).forEach(k => delete flexSimPrices[k]);
-    meta.pendingChanges = 0;
-    save(false);
+    selected = 'all';
+    meta = {lastBackupAt: null, pendingChanges: 0};
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(VKEY);
+    localStorage.removeItem(META_KEY);
     render();
     history();
     renderVehiclesList();
+    page('dash');
   }
 };
 
 initGauges();
 reset();
-save(false);
 render();
 renderVehiclesList();
 </script>
